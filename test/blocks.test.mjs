@@ -98,3 +98,20 @@ test("each block draws at 1440 and 390 px and its parts work", async () => {
   }
   assert.deepEqual(bad, []);
 });
+
+// ICM design-suite/duwop/chat-parts-map.md lists P9's hand-rolled chat parts and what replaces each. These are the rows
+// it marks "In @duwop/chat": the block must really render with each one.
+test("the chat block is built on every part the P9 chat map says it uses", () => {
+  const src = fs.readFileSync("_engine/registry/blocks/chat/chat.tsx", "utf8");
+  const parts = ["MessageScroller", "MessageScrollerViewport", "MessageScrollerContent", "MessageScrollerItem", "MessageScrollerButton",
+    "MessageGroup", "Message", "MessageContent", "MessageHeader", "Bubble", "BubbleContent", "CodeBlock", "CodeBlockHeader",
+    "CodeBlockTitle", "CodeBlockContent", "CodeBlockCopyButton", "useHighlightedCode", "AttachmentGroup", "Attachment",
+    "AttachmentMedia", "Marker", "AskCard", "TurnStatus", "Command", "CommandList", "CommandItem", "StepGroup", "Composer",
+    "ReactMarkdown", "remarkGfm"];
+  const imports = src.split("\n").filter((l) => /^import|^\s+\w+,?$|^}/.test(l)).join("\n");
+  const missing = parts.filter((p) => !new RegExp(`\\b${p}\\b`).test(imports));
+  const unused = parts.filter((p) => !new RegExp(`<${p}[\\s>/]|\\b${p}\\(|\\[${p}\\]`).test(src));
+  console.log(`map parts: ${parts.length}; not imported: ${missing.join(" ") || "none"}; imported but never used: ${unused.join(" ") || "none"}`);
+  assert.deepEqual(missing, []);
+  assert.deepEqual(unused, []);
+});
