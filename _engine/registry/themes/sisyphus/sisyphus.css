@@ -8,10 +8,11 @@
 .dark[data-theme="sisyphus"] {
   --nh: 265;
   --nc: 0.012;
-  --glow: var(--accent-starlight);
-  --glow2: var(--accent-starlight);
 }
 .dark.dark.dark[data-theme="sisyphus"] {
+  /* Underglow and the other effects glow starlight blue; here, not above, so core's shared dark rule (0,3,0) loses. */
+  --glow: var(--accent-starlight);
+  --glow2: var(--accent-starlight);
   --radius: 0.875rem;
   --radius-control: 0.7rem;
   --foreground: var(--ink-1);
