@@ -1347,6 +1347,163 @@
         "@base-ui/react",
         "class-variance-authority"
       ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "shadcn base-nova Attachment, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "shadcn base-nova Bubble, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "shadcn base-nova Code Block, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "shadcn base-nova Marker, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "shadcn base-nova Message, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "shadcn base-nova Message Scroller, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "shadcn base-nova Questionnaire, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "shadcn base-nova Trace, one of the 8 AI components. Takes Sisyphus's Solid Glass material.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/collapsible"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "title": "Use Highlighted Code",
+      "description": "shadcn's Shiki highlighter hook for Code Block (loads Shiki only when used).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/use-highlighted-code.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "_engine/registry/ui/highlighter.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "shiki"
+      ]
     }
   ]
 }
