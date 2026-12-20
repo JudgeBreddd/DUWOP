@@ -107,7 +107,7 @@ test("the chat block is built on every part the P9 chat map says it uses", () =>
     "MessageGroup", "Message", "MessageContent", "MessageHeader", "Bubble", "BubbleContent", "CodeBlock", "CodeBlockHeader",
     "CodeBlockTitle", "CodeBlockContent", "CodeBlockCopyButton", "useHighlightedCode", "AttachmentGroup", "Attachment",
     "AttachmentMedia", "Marker", "AskCard", "TurnStatus", "Command", "CommandList", "CommandItem", "StepGroup", "Composer",
-    "ReactMarkdown", "remarkGfm"];
+    "Markdown", "remarkGfm"];
   const imports = src.split("\n").filter((l) => /^import|^\s+\w+,?$|^}/.test(l)).join("\n");
   const missing = parts.filter((p) => !new RegExp(`\\b${p}\\b`).test(imports));
   const unused = parts.filter((p) => !new RegExp(`<${p}[\\s>/]|\\b${p}\\(|\\[${p}\\]`).test(src));
