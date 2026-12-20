@@ -260,6 +260,11 @@ def main():
                 new.append(it)
             else:
                 new.append(item(name, group, src, path))
+            # the imports' packages, with shadcn's version pin where it gives one (recharts@3.8.0); "cn" is the utils file
+            pins = {npm_name(d.rsplit("@", 1)[0] if d.count("@") > d.startswith("@") else d): d for d in data.get("dependencies", []) if d != "cn"}
+            npm = sorted({pins.get(d, d) for d in new[-1].get("dependencies", [])} | set(pins.values()))
+            if npm:
+                new[-1]["dependencies"] = npm
 
     names = {i["name"] for i in new}
     kept = [i for i in reg["items"] if i["name"] not in names]
