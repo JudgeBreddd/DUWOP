@@ -1,0 +1,43 @@
+# The component gallery (preview/gallery.tsx) on GitHub Pages: https://judgebreddd.github.io/DUWOP/
+# Builds the registry, installs @duwop/base into a fresh base-nova app (test/make-scratch.sh), builds the gallery.
+name: preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - run: bash test/make-scratch.sh
+        env:
+          DUWOP_NPM_CACHE: ${{ runner.temp }}/npm-cache
+      - name: the gallery built
+        run: |
+          rc=$(cat scratch/app/build-preview.rc)
+          [ "$rc" = 0 ] || { tail -40 scratch/app/build-preview.log; exit 1; }
+          test -f scratch/app/dist-preview/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: scratch/app/dist-preview
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

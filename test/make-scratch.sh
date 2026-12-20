@@ -5,7 +5,7 @@
 #  3. P9 /next's CSS (test/fixtures/p9, see SOURCE) beside it, and test/page.html as p9.html and sisyphus.html
 #  4. one Vite build of both pages, so the two sides go through the same Tailwind
 set -euo pipefail
-export npm_config_cache=/cache/npm-cache npm_config_audit=false npm_config_fund=false
+export npm_config_cache=${DUWOP_NPM_CACHE:-/cache/npm-cache} npm_config_audit=false npm_config_fund=false
 root=$PWD
 npm install
 [ ! -e scratch ] || { echo "scratch/ already exists: stage a clean tree"; exit 1; }
@@ -43,11 +43,33 @@ npx vite build --config vite.test.config.mjs
 ls dist-test
 # Every component item (_engine/registry/ui) into the same app, then the app's own build (tsc -b type-checks every
 # installed file, then vite build). The result is read by test/install.test.mjs, so a failure shows as a failed test.
-items=$(node -p 'require(process.argv[1]).items.filter((i) => i.files?.some((f) => f.path.startsWith("_engine/registry/ui/"))).map((i) => "@duwop/" + i.name).join(" ")' "$root/registry.json")
+items="@duwop/base"  # pulls every component item and typeset; install.test.mjs checks they all arrived
 echo "== adding: $items"
 npx shadcn add -y -o $items
+# The preview gallery (preview/gallery.tsx) goes in before the app's build, so tsc -b type-checks it too
+cp "$root/preview/gallery.tsx" src/gallery.tsx
 set +e
 npm run build > build-app.log 2>&1
 echo $? > build-app.rc
 set -e
 tail -25 build-app.log
+# The preview: the gallery alone, built for the fork's GitHub Pages (https://judgebreddd.github.io/DUWOP/)
+printf '<!doctype html><html lang="en" class="dark" data-theme="sisyphus"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DUWOP components</title></head><body><div id="root"></div><script type="module" src="/src/gallery.tsx"></script></body></html>\n' > gallery.html
+cat > vite.preview.config.mjs <<'JS'
+import path from "node:path";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+export default defineConfig({
+  base: process.env.DUWOP_BASE ?? "/DUWOP/",
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
+  build: { outDir: "dist-preview", rollupOptions: { input: "gallery.html" } },
+});
+JS
+set +e
+npx vite build --config vite.preview.config.mjs > build-preview.log 2>&1
+echo $? > build-preview.rc
+[ ! -f dist-preview/gallery.html ] || mv dist-preview/gallery.html dist-preview/index.html
+set -e
+tail -15 build-preview.log

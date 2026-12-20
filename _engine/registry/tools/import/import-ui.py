@@ -214,9 +214,11 @@ def material(sg, ref):
 
 def main():
     args = sys.argv[1:]
-    if not args or args[0] not in GROUPS:
-        sys.exit(f"usage: import-ui.py <{'|'.join(GROUPS)}> [--p9 DIR] [--ref REF]")
+    if not args or args[0] not in [*GROUPS, "base"]:
+        sys.exit(f"usage: import-ui.py <{'|'.join(GROUPS)}|base> [--p9 DIR] [--ref REF]")
     group = args[0]
+    if group == "base":
+        return base()
     opt = dict(zip(args[1::2], args[2::2])) if len(args) > 1 else {}
     p9 = Path(opt.get("--p9", Path.home() / "repos/p9")).expanduser()
     ref = opt.get("--ref", "origin/main")
@@ -272,6 +274,29 @@ def main():
     reg["items"] = kept + new
     REG.write_text(json.dumps(reg, indent=2) + "\n")
     print(f"{group}: {len(new)} items:", " ".join(sorted(names)))
+
+
+def base():
+    """@duwop/typeset (styles/typeset.css as the item's css, which shadcn writes into the app's index.css) and
+    @duwop/base (every component item plus typeset, one add). Re-run after any group so base lists every item."""
+    reg = json.loads(REG.read_text())
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "_engine/registry/styles/typeset.css").read_text(), flags=re.S)
+    rules = {}
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        decls = [d.split(":", 1) for d in body.split(";") if d.strip()]
+        rules[" ".join(sel.split())] = {k.strip(): v.strip() for k, v in decls}
+    ui = sorted(i["name"] for i in reg["items"] if any(f["path"].startswith("_engine/registry/ui/") for f in i.get("files", [])))
+    new = [
+        {"name": "typeset", "type": "registry:item", "title": "Typeset",
+         "description": "Markdown inside any element marked data-md: spacing, lists, quotes, code and tables in the theme's tokens.",
+         "css": {"@layer components": rules}},
+        {"name": "base", "type": "registry:item", "title": "DUWOP base",
+         "description": "Every DUWOP component (Code Block included) and Typeset in one add.",
+         "registryDependencies": [f"@duwop/{n}" for n in ui + ["typeset"]]},
+    ]
+    reg["items"] = [i for i in reg["items"] if i["name"] not in ("typeset", "base")] + new
+    REG.write_text(json.dumps(reg, indent=2) + "\n")
+    print(f"base: {len(ui)} components + typeset; typeset: {len(rules)} rules")
 
 
 if __name__ == "__main__":

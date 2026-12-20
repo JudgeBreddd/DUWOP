@@ -45,7 +45,11 @@ Settings page finds them by itself; no config edit.
 - **`classic`:** the kept classic add-on themes (Midnight, Synthwave, Linen) and the six classic effects in one item.
 - **Components (`@duwop/<name>`):** P9's Solid Glass components (Base UI, base-nova) and its agent-app parts, one
   item each; on Sisyphus they wear Solid Glass's material. Made by `_engine/registry/tools/import/import-ui.py`;
-  every later change is made here, not in an app.
+  every later change is made here, not in an app. **See them all:** https://judgebreddd.github.io/DUWOP/ (the
+  gallery in `preview/gallery.tsx`, on Sisyphus, rebuilt on every push to `main`).
+- **`typeset` and `base`:** `@duwop/typeset` styles rendered Markdown inside any `[data-md]` element (headings, lists,
+  code, quotes, tables; P9 `/next`'s rules). `@duwop/base` is every component plus `typeset` in one install:
+  `npx shadcn add @duwop/base`.
 
 ### Install by hand
 
@@ -267,6 +271,18 @@ Changed `app-shell.tsx`? Bump `SHELL_VERSION` in it before publishing: the build
 `outdated`, not `modified`. When a version is published, add it to `released` in that file: from then on the build
 stops if `app-shell.tsx` changes without a new `SHELL_VERSION`, so a published version's hash can't be overwritten.
 (Without npm: `npx -y shadcn@4 build && node _engine/registry/tools/shell-check/record-hashes.mjs`.)
+
+## Pin check (did an app edit a component?)
+
+Components are meant to be changed here, never in the app. After installing, record what came in, and check it in CI:
+
+```sh
+node <duwop>/_engine/registry/tools/pin/pin.mjs record <appDir>   # writes <appDir>/duwop-source.json
+node <duwop>/_engine/registry/tools/pin/pin.mjs check <appDir>    # exit 1, "duwop-pin-mismatch: <file>", per edit
+```
+
+`duwop-source.json` holds this repo's commit and the sha256 of every installed file. After an update from here
+(`shadcn add` again), or an edit you mean to keep, run `record` again.
 
 ## Sources
 
