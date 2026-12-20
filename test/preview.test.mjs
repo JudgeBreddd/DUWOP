@@ -45,6 +45,12 @@ test("the preview gallery draws every component at 1440 and 390 px", async () =>
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       console.log(`@${width}: sections ${drawn.length}/${want.length}; missing or empty: ${missing.join(" ") || "none"}; errors: ${errors.length}; sideways overflow: ${overflow}px`);
       for (const e of errors) console.log(`  error: ${e}`);
+      // The scroller's items use content-visibility:auto, so they are drawn only near the window; shoot it in view too.
+      const scroller = page.locator('[data-gallery="message-scroller"]');
+      await scroller.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(400);
+      console.log(`DUWOP_SHOT scroller-${width} ` + (await scroller.screenshot({ animations: "disabled" })).toString("base64"));
+      await page.evaluate(() => window.scrollTo(0, 0));
       console.log(`DUWOP_SHOT gallery-${width} ` + (await page.screenshot({ fullPage: true, animations: "disabled" })).toString("base64"));
       assert.deepEqual(missing, []);
       assert.deepEqual(errors, []);
