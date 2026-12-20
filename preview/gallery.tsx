@@ -8,6 +8,8 @@ import { BotIcon, FileTextIcon, FolderIcon, SearchIcon, TerminalIcon, XIcon } fr
 import "./index.css"
 import "./lib/duwop/themes/sisyphus.css"
 import "./lib/duwop/themes/solid-glass.css"
+import "./lib/duwop/effects/underglow.css"
+import "./lib/duwop/effects/shine.css"
 
 import { AskCard } from "@/components/ui/ask-card"
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
@@ -99,6 +101,11 @@ function Gallery() {
   const [server, setServer] = React.useState("home")
   const [model, setModel] = React.useState<ModelConfig>({ agentId: "a1", modelId: "m1", effort: "medium", speed: "standard", permission: "ask" })
   const since = React.useMemo(() => Date.now() - 42_000, [])
+  // The effects switched on, as the Appearance picker would set them: words in data-fx on <html>. ?fx=underglow,shine
+  const [fx, setFx] = React.useState<string[]>(() => (new URLSearchParams(location.search).get("fx") ?? "").split(",").filter(Boolean))
+  React.useEffect(() => {
+    document.documentElement.dataset.fx = fx.join(" ")
+  }, [fx])
 
   return (
     <TooltipProvider>
@@ -106,6 +113,15 @@ function Gallery() {
         <header className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">DUWOP components</h1>
           <p className="text-sm text-muted-foreground">Every @duwop component on Sisyphus. All data on this page is made up.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-sm" data-effects>
+            <span className="text-muted-foreground">Effects (hover and focus the parts):</span>
+            {[["underglow", "Underglow"], ["shine", "Shine"]].map(([id, label]) => (
+              <Toggle key={id} variant="outline" size="sm" data-fx-toggle={id} pressed={fx.includes(id)}
+                onPressedChange={(on) => setFx((cur) => (on ? [...cur, id] : cur.filter((x) => x !== id)))}>
+                {label}
+              </Toggle>
+            ))}
+          </div>
         </header>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <Section name="button">
