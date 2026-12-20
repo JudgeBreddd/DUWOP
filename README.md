@@ -37,7 +37,8 @@ Settings page finds them by itself; no config edit.
   `synthwave`, `linen`, `liquid` (cool blue over soft colour washes, made for `effect-glass`).
 - **Add-on effects (`@duwop/effect-<id>`):** `underglow`, `ambient`, `motion` (needs `ambient`), `shine`,
   `horizon` (needs `ambient`), `neon`, `popcorn`, `glass` (Liquid glass). None is on by default. All of them stop moving for anyone
-  whose system asks for reduced motion.
+  whose system asks for reduced motion. `underglow` and `shine` reach the components too: filled buttons, cards and
+  card-like parts, focused inputs, open menus and dialogs, chat bubbles (ghost and link buttons are left plain).
 - **Packs:** `gods` (Glamours of the Gods), `command-center` and `aphrodite`. Install, then turn on in
   `lib/duwop-config.ts` with `extraThemes`.
 - **Parts:** `appearance` (Settings picker), `anymouse`, `bento`, `app-shell` (the one header and page nav every
@@ -50,6 +51,12 @@ Settings page finds them by itself; no config edit.
 - **`typeset` and `base`:** `@duwop/typeset` styles rendered Markdown inside any `[data-md]` element (headings, lists,
   code, quotes, tables; P9 `/next`'s rules). `@duwop/base` is every component plus `typeset` in one install:
   `npx shadcn add @duwop/base`.
+- **Blocks (`@duwop/<block>`, into `components/`):** whole screens built from the components, so an app only wires
+  data and writes its text. `login` (passkey, email and password, error line), `settings` (sections as cards,
+  `SettingsRow` per setting, a side list of sections that becomes chips on phones), `app-sidebar` (shadcn Sidebar:
+  groups, sub-pages, fold to icons, a sheet on phones) and `chat` (P9's chat on the AI components: scroller,
+  bubbles, Markdown and Shiki code via `ChatMarkdown`, steps, asks, attachments, slash list, send and stop).
+  **See them:** https://judgebreddd.github.io/DUWOP/blocks.html (`?block=login|settings|app-sidebar|chat`).
 
 ### Install by hand
 

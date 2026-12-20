@@ -1506,6 +1506,44 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "shadcn base-nova Sidebar. Takes Sisyphus's Solid Glass material through the colour it already uses.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/input",
+        "@duwop/separator",
+        "@duwop/sheet",
+        "@duwop/skeleton",
+        "@duwop/tooltip",
+        "@duwop/use-mobile"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use Mobile",
+      "description": "shadcn base-nova Use Mobile. Takes Sisyphus's Solid Glass material through the colour it already uses.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "typeset",
       "type": "registry:item",
       "title": "Typeset",
@@ -1646,6 +1684,7 @@
         "@duwop/separator",
         "@duwop/server-picker",
         "@duwop/sheet",
+        "@duwop/sidebar",
         "@duwop/sidebar-nav",
         "@duwop/skeleton",
         "@duwop/status-glyph",
@@ -1663,9 +1702,95 @@
         "@duwop/turn-status",
         "@duwop/usage-pace",
         "@duwop/use-highlighted-code",
+        "@duwop/use-mobile",
         "@duwop/use-now",
         "@duwop/workspace-panel",
         "@duwop/typeset"
+      ]
+    },
+    {
+      "name": "login",
+      "type": "registry:block",
+      "title": "DUWOP login",
+      "description": "Sign-in page block. <Login brand onSubmit providers? forgotHref? footer? title? description? />: email and password in a card, optional \"Continue with\" buttons, the error a rejected onSubmit throws shown under the form, and the button busy while it runs.",
+      "files": [
+        {
+          "path": "_engine/registry/blocks/login/login.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/card",
+        "@duwop/input",
+        "@duwop/label",
+        "@duwop/separator"
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "DUWOP settings",
+      "description": "Settings page block. <Settings title sections={[{ id, label, icon?, description?, children }]} /> with <SettingsRow label description? htmlFor?>control</SettingsRow> rows: the section list on the left (lit for the section in view), a row of chips on phones, each section a card.",
+      "files": [
+        {
+          "path": "_engine/registry/blocks/settings/settings.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/card",
+        "@duwop/label"
+      ]
+    },
+    {
+      "name": "app-sidebar",
+      "type": "registry:block",
+      "title": "DUWOP app sidebar",
+      "description": "Left sidebar block for an app's pages, settings and options, on shadcn's Sidebar. <AppSidebar brand groups={[{ label?, items: [{ label, href, icon?, badge?, children? }] }]} isActive linkAs? footer? header?>page</AppSidebar>: folds to icons (Ctrl/Cmd+B), a sheet on phones, open state kept in a cookie.",
+      "files": [
+        {
+          "path": "_engine/registry/blocks/app-sidebar/app-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/sidebar",
+        "@duwop/separator"
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "DUWOP chat",
+      "description": "Agent chat block, P9's chat rebuilt on the DUWOP parts. <Chat messages running? onSend? onStop? onAnswer? commands? tools? head? empty? />: Markdown replies with Shiki code blocks (loaded on first use), attachments, tool steps, ask cards, notices, the working line, slash commands, and a composer with file attach. Exports ChatMarkdown and ChatCode for use elsewhere.",
+      "files": [
+        {
+          "path": "_engine/registry/blocks/chat/chat.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/ask-card",
+        "@duwop/attachment",
+        "@duwop/bubble",
+        "@duwop/button",
+        "@duwop/code-block",
+        "@duwop/command",
+        "@duwop/composer",
+        "@duwop/marker",
+        "@duwop/message",
+        "@duwop/message-scroller",
+        "@duwop/status-glyph",
+        "@duwop/tool-steps",
+        "@duwop/turn-status",
+        "@duwop/use-highlighted-code",
+        "@duwop/typeset"
+      ],
+      "dependencies": [
+        "react-markdown",
+        "remark-gfm",
+        "lucide-react"
       ]
     }
   ]

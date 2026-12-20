@@ -43,11 +43,12 @@ npx vite build --config vite.test.config.mjs
 ls dist-test
 # Every component item (_engine/registry/ui) into the same app, then the app's own build (tsc -b type-checks every
 # installed file, then vite build). The result is read by test/install.test.mjs, so a failure shows as a failed test.
-items="@duwop/base"  # pulls every component item and typeset; install.test.mjs checks they all arrived
+items="@duwop/base @duwop/login @duwop/settings @duwop/app-sidebar @duwop/chat"  # every component item, typeset and the blocks; install.test.mjs checks they all arrived
 echo "== adding: $items"
 npx shadcn add -y -o $items
 # The preview gallery (preview/gallery.tsx) goes in before the app's build, so tsc -b type-checks it too
 cp "$root/preview/gallery.tsx" src/gallery.tsx
+cp "$root/preview/blocks.tsx" src/blocks.tsx
 set +e
 npm run build > build-app.log 2>&1
 echo $? > build-app.rc
@@ -55,6 +56,7 @@ set -e
 tail -25 build-app.log
 # The preview: the gallery alone, built for the fork's GitHub Pages (https://judgebreddd.github.io/DUWOP/)
 printf '<!doctype html><html lang="en" class="dark" data-theme="sisyphus"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DUWOP components</title></head><body><div id="root"></div><script type="module" src="/src/gallery.tsx"></script></body></html>\n' > gallery.html
+sed 's|DUWOP components|DUWOP blocks|; s|/src/gallery.tsx|/src/blocks.tsx|' gallery.html > blocks.html
 cat > vite.preview.config.mjs <<'JS'
 import path from "node:path";
 import react from "@vitejs/plugin-react";
@@ -64,7 +66,7 @@ export default defineConfig({
   base: process.env.DUWOP_BASE ?? "/DUWOP/",
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  build: { outDir: "dist-preview", rollupOptions: { input: "gallery.html" } },
+  build: { outDir: "dist-preview", rollupOptions: { input: ["gallery.html", "blocks.html"] } },
 });
 JS
 set +e
