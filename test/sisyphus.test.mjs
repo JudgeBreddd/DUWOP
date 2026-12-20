@@ -60,11 +60,14 @@ test("the built registry's themes are Tyler's keep list", () => {
   const core = content("theme", "theme.ts");
   const list = core.slice(core.indexOf("export const themes"), core.indexOf("export const effects"));
   const ids = [...list.matchAll(/id: "([^"]+)"/g)].map((m) => m[1]);
-  for (const [item, file] of [["sisyphus", "sisyphus.ts"], ["event-horizon-azure", "event-horizon-azure.ts"], ["command-center", "command-center.ts"], ["aphrodite", "aphrodite.ts"], ["gods", "gods.ts"]])
+  // add-on themes (theme-<id> items) and the packs
+  const items = json("registry").items.filter((i) => i.name.startsWith("theme-")).map((i) => [i.name, `${i.name.slice(6)}.ts`]);
+  for (const [item, file] of [...items, ["command-center", "command-center.ts"], ["aphrodite", "aphrodite.ts"], ["gods", "gods.ts"]])
     ids.push(...[...content(item, file).matchAll(/(?:id: |god\()"([^"]+)"/g)].map((m) => m[1]));
   const keep = ["duskwood", "midnight", "synthwave", "linen", "sisyphus", "p9-event-horizon-azure",
     "event-horizon-prime", "redline", "night-drive", "event-horizon", "aphrodite-blue", "aphrodite-charcoal",
-    "olympus", "apollo", "athena", "poseidon", "hades", "ra"];
+    "olympus", "apollo", "athena", "poseidon", "hades", "ra",
+    "liquid"]; // liquid: new upstream (2026-12-20 sync), kept until Tyler decides
   console.log("themes:", ids.join(" "));
   assert.deepEqual([...ids].sort(), [...keep].sort());
   assert.match(core, /data-amoled/, "the AMOLED switch is gone");

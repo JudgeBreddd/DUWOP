@@ -1,0 +1,32 @@
+/* Neon (@duwop/effect-neon): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
+
+/* Neon: text glows like a lit neon tube in the theme's colour, and now and then flickers. */
+[data-fx~="neon"] .fx-neon {
+  color: color-mix(in oklch, var(--glow) 35%, white);
+  text-shadow:
+    0 0 2px color-mix(in oklch, var(--glow) 80%, white),
+    0 0 10px var(--glow),
+    0 0 24px var(--glow),
+    0 0 48px color-mix(in oklch, var(--glow) 60%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx~="neon"] .fx-neon {
+    animation: fx-flicker 7s linear infinite;
+  }
+}
+/* At most two quick dips every 7 seconds, never to full dark: well under the 3-flashes-a-second limit. */
+@keyframes fx-flicker {
+  0%,
+  41%,
+  43%,
+  45.5%,
+  100% {
+    opacity: 1;
+  }
+  42%,
+  44.5% {
+    opacity: 0.55;
+    text-shadow: none;
+  }
+}

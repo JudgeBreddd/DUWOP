@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "classic",
+  "title": "DUWOP classic set",
+  "description": "The kept add-on themes (Midnight, Synthwave, Linen) and the 6 effects (not popcorn). Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "registryDependencies": [
+    "@duwop/theme-midnight",
+    "@duwop/theme-synthwave",
+    "@duwop/theme-linen",
+    "@duwop/effect-underglow",
+    "@duwop/effect-ambient",
+    "@duwop/effect-motion",
+    "@duwop/effect-shine",
+    "@duwop/effect-horizon",
+    "@duwop/effect-neon"
+  ],
+  "type": "registry:item"
+}

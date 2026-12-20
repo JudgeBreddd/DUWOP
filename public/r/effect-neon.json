@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "effect-neon",
+  "title": "DUWOP effect: Neon",
+  "description": "Headings glow like neon tubes, with the odd flicker. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/effects/neon/neon.ts",
+      "content": "// Neon (@duwop/effect-neon): an add-on effect, on when its word is in data-fx. Installed in\n// lib/duwop/effects/, lib/theme.ts finds it by itself and the picker shows it; delete this file (and its CSS)\n// to take it out.\n\nimport type { Effect } from \"@/lib/theme\";\nimport \"./neon.css\";\n\nexport const effect: Effect = {\n  id: \"neon\",\n  name: \"Neon\",\n  note: \"Headings glow like neon tubes, with the odd flicker.\",\n  order: 6,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/neon.ts"
+    },
+    {
+      "path": "_engine/registry/effects/neon/neon.css",
+      "content": "/* Neon (@duwop/effect-neon): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.\n   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */\n\n/* Neon: text glows like a lit neon tube in the theme's colour, and now and then flickers. */\n[data-fx~=\"neon\"] .fx-neon {\n  color: color-mix(in oklch, var(--glow) 35%, white);\n  text-shadow:\n    0 0 2px color-mix(in oklch, var(--glow) 80%, white),\n    0 0 10px var(--glow),\n    0 0 24px var(--glow),\n    0 0 48px color-mix(in oklch, var(--glow) 60%, transparent);\n}\n@media (prefers-reduced-motion: no-preference) {\n  [data-fx~=\"neon\"] .fx-neon {\n    animation: fx-flicker 7s linear infinite;\n  }\n}\n/* At most two quick dips every 7 seconds, never to full dark: well under the 3-flashes-a-second limit. */\n@keyframes fx-flicker {\n  0%,\n  41%,\n  43%,\n  45.5%,\n  100% {\n    opacity: 1;\n  }\n  42%,\n  44.5% {\n    opacity: 0.55;\n    text-shadow: none;\n  }\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/neon.css"
+    }
+  ],
+  "type": "registry:item"
+}

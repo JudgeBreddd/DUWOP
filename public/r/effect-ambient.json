@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "effect-ambient",
+  "title": "DUWOP effect: Ambient glow",
+  "description": "A soft wash of the theme's colours behind the page. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/effects/ambient/ambient.ts",
+      "content": "// Ambient glow (@duwop/effect-ambient): an add-on effect, on when its word is in data-fx. Installed in\n// lib/duwop/effects/, lib/theme.ts finds it by itself and the picker shows it; delete this file (and its CSS)\n// to take it out.\n\nimport type { Effect } from \"@/lib/theme\";\nimport \"./ambient.css\";\n\nexport const effect: Effect = {\n  id: \"ambient\",\n  name: \"Ambient glow\",\n  note: \"A soft wash of the theme's colours behind the page.\",\n  order: 2,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/ambient.ts"
+    },
+    {
+      "path": "_engine/registry/effects/ambient/ambient.css",
+      "content": "/* Ambient glow (@duwop/effect-ambient): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.\n   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */\n/* Markup: an empty <div class=\"fx-ambient\"> near the top of <body>. It is also the backdrop Horizon and\n   Drifting use, so those two depend on this item. */\n\n/* The backdrop. ::before is the Ambient wash; the Horizon grid is the .fx-horizon child. */\n.fx-ambient {\n  display: none;\n  position: fixed;\n  inset: 0;\n  z-index: -1;\n  pointer-events: none;\n  overflow: hidden;\n}\n[data-fx~=\"ambient\"] .fx-ambient {\n  display: block;\n}\n\n/* Ambient glow: a soft wash of the theme's two colours. */\n[data-fx~=\"ambient\"] .fx-ambient::before {\n  content: \"\";\n  position: absolute;\n  /* Screen-sized, not oversized: about half the area to blend on every scroll frame (2026-10-10). The glows\n     fade to nothing well inside the edges, so the drift never shows a border. */\n  inset: 0;\n  background:\n    radial-gradient(53% 45% at 5% -3%, color-mix(in oklch, var(--glow) 16%, transparent), transparent 70%),\n    radial-gradient(48% 42% at 95% 103%, color-mix(in oklch, var(--glow2) 13%, transparent), transparent 70%);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/ambient.css"
+    }
+  ],
+  "type": "registry:item"
+}

@@ -1,0 +1,23 @@
+/* Linen (@duwop/theme-linen): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core
+   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */
+
+/* Linen: organic modern / Scandi neutrals. Warm oat paper, clay accent, sage second glow, soft corners. */
+[data-theme="linen"]:not(.dark) {
+  --nh: 75;
+  --nc: 0.012;
+  --primary: oklch(0.5 0.1 45);
+  --glow2: oklch(0.62 0.06 140);
+  --radius: 1rem;
+}
+
+/* A display font has its own proportions: the body font's size equaliser (--app-font-adjust) would shrink it. */
+[data-theme="linen"] .fx-title {
+  font-size-adjust: none;
+}
+
+/* Linen: a soft serif title, like a printed catalogue. */
+[data-theme="linen"]:not(.dark) .fx-title {
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

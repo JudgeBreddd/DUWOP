@@ -1,0 +1,21 @@
+/* Shine (@duwop/effect-shine): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
+
+/* Shine: a sweep of light across a card on hover. */
+[data-fx~="shine"] .fx-lift {
+  position: relative;
+  overflow: hidden;
+}
+[data-fx~="shine"] .fx-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%);
+  translate: -130% 0;
+}
+[data-fx~="shine"] :is(.fx-lift:hover, .group:hover .fx-lift)::after {
+  translate: 130% 0;
+  transition: translate 0.8s ease;
+}

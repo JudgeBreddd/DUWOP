@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-synthwave",
+  "title": "DUWOP theme: Synthwave",
+  "description": "Neon pink and cyan. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/synthwave/synthwave.ts",
+      "content": "// Synthwave (@duwop/theme-synthwave): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./synthwave.css\";\n\nexport const theme: Theme = {\n  id: \"synthwave\",\n  name: \"Synthwave\",\n  note: \"Neon pink and cyan.\",\n  dark: true,\n  order: 4,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/synthwave.ts"
+    },
+    {
+      "path": "_engine/registry/themes/synthwave/synthwave.css",
+      "content": "/* Synthwave (@duwop/theme-synthwave): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n.dark[data-theme=\"synthwave\"] {\n  --nh: 300;\n  --nc: 0.045;\n  --primary: oklch(0.72 0.24 345);\n  --glow2: oklch(0.8 0.14 200);\n}\n\n/* Synthwave: hot pink into cyan, with a pink haze behind. */\n.dark[data-theme=\"synthwave\"]:not([data-fx~=\"neon\"]) .fx-title {\n  filter: drop-shadow(0 0 12px color-mix(in oklch, var(--primary) 55%, transparent));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/synthwave.css"
+    }
+  ],
+  "type": "registry:item"
+}
