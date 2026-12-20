@@ -30,7 +30,7 @@ GROUPS = {
     "agent": "ask-card composer context-ring diff-view focus-switcher goal-bar macro-card model-menu panel "
     "project-switcher server-picker sidebar-nav status-glyph tag tool-steps turn-status usage-pace use-now "
     "workspace-panel".split(),
-    "stock": "badge card chart item label select separator sheet skeleton switch table tabs".split(),
+    "stock": "badge card chart item label select separator sheet sidebar skeleton switch table tabs use-mobile".split(),
     "ai": "attachment bubble code-block marker message message-scroller questionnaire trace".split(),
 }
 P9_GROUPS = ("primitives", "agent")
@@ -82,8 +82,8 @@ def deps(src, own):
     for spec in re.findall(r'from "([^"]+)"', src):
         if spec.startswith("@/components/ui/"):
             reg.add(spec.rsplit("/", 1)[1])
-        elif spec.startswith("@/hooks/use-highlighted-code"):
-            reg.add("use-highlighted-code")
+        elif spec.startswith("@/hooks/"):
+            reg.add(spec.rsplit("/", 1)[1])
         elif spec.startswith(("@/", ".", "react")) and not spec.startswith("react-"):
             continue
         else:
@@ -217,9 +217,13 @@ def main():
     if not args or args[0] not in [*GROUPS, "base"]:
         sys.exit(f"usage: import-ui.py <{'|'.join(GROUPS)}|base> [--p9 DIR] [--ref REF]")
     group = args[0]
+    only = None  # --only a,b: import just these from the group, leaving its other (since restyled) files alone
     if group == "base":
         return base()
     opt = dict(zip(args[1::2], args[2::2])) if len(args) > 1 else {}
+    if "--only" in opt:
+        only = opt["--only"].split(",")
+        GROUPS[group] = [n for n in GROUPS[group] if n in only]
     p9 = Path(opt.get("--p9", Path.home() / "repos/p9")).expanduser()
     ref = opt.get("--ref", "origin/main")
     UI.mkdir(parents=True, exist_ok=True)
@@ -262,7 +266,7 @@ def main():
                 it["description"] = "shadcn's Shiki highlighter hook for Code Block (loads Shiki only when used)."
                 new.append(it)
             else:
-                new.append(item(name, group, src, path))
+                new.append(item(name, group, src, path, "registry:hook" if name.startswith("use-") else "registry:ui"))
             # the imports' packages, with shadcn's version pin where it gives one (recharts@3.8.0); "cn" is the utils file
             pins = {npm_name(d.rsplit("@", 1)[0] if d.count("@") > d.startswith("@") else d): d for d in data.get("dependencies", []) if d != "cn"}
             npm = sorted({pins.get(d, d) for d in new[-1].get("dependencies", [])} | set(pins.values()))

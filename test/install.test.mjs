@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 
-test("@duwop/base installs every component and typeset, and the app builds", () => {
+test("@duwop/base and the blocks install every component, typeset and block, and the app builds", () => {
   const app = "scratch/app";
   const reg = JSON.parse(fs.readFileSync("registry.json", "utf8"));
-  const ui = reg.items.filter((i) => i.files?.some((f) => f.path.startsWith("_engine/registry/ui/")));
+  const ui = reg.items.filter((i) => i.files?.some((f) => /^_engine\/registry\/(ui|blocks)\//.test(f.path)));
   const missing = ui.flatMap((i) => i.files).map((f) => f.path.split("/").pop())
-    .filter((f) => !["src/components/ui", "src/hooks", "src/lib"].some((d) => fs.existsSync(`${app}/${d}/${f}`)));
+    .filter((f) => !["src/components/ui", "src/components", "src/hooks", "src/lib"].some((d) => fs.existsSync(`${app}/${d}/${f}`)));
   console.log(`items: ${ui.length}; files not found in the app: ${missing.length ? missing.join(" ") : "none"}`);
   assert.deepEqual(missing, []);
   const css = fs.readFileSync(`${app}/src/index.css`, "utf8");

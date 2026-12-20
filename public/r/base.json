@@ -42,6 +42,7 @@
     "@duwop/separator",
     "@duwop/server-picker",
     "@duwop/sheet",
+    "@duwop/sidebar",
     "@duwop/sidebar-nav",
     "@duwop/skeleton",
     "@duwop/status-glyph",
@@ -59,6 +60,7 @@
     "@duwop/turn-status",
     "@duwop/usage-pace",
     "@duwop/use-highlighted-code",
+    "@duwop/use-mobile",
     "@duwop/use-now",
     "@duwop/workspace-panel",
     "@duwop/typeset"
