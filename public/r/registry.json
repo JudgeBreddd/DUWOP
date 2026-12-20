@@ -129,7 +129,7 @@
       "name": "theme-sisyphus",
       "type": "registry:item",
       "title": "DUWOP theme: Sisyphus",
-      "description": "P9's look, dark only: full black and starlight blue on Solid Glass tokens. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "description": "P9's look, dark only: full black and starlight blue on Solid Glass tokens, with Solid Glass's material (rim, hairline, shadow) on every component. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
       "files": [
         {
           "path": "_engine/registry/themes/sisyphus/sisyphus.ts",
@@ -140,6 +140,11 @@
           "path": "_engine/registry/themes/sisyphus/sisyphus.css",
           "type": "registry:lib",
           "target": "@lib/duwop/themes/sisyphus.css"
+        },
+        {
+          "path": "_engine/registry/themes/sisyphus/solid-glass.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/solid-glass.css"
         }
       ]
     },
@@ -564,6 +569,282 @@
           "type": "registry:file",
           "target": "~/.claude/skills/editor/SKILL.md"
         }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "P9's Solid Glass Button: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "P9's Solid Glass Checkbox: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "P9's Solid Glass Collapsible: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "P9's Solid Glass Command: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/dialog",
+        "@duwop/input-group"
+      ],
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "P9's Solid Glass Context Menu: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "P9's Solid Glass Dialog: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "P9's Solid Glass Dropdown Menu: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "P9's Solid Glass Input: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "P9's Solid Glass Input Group: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/input",
+        "@duwop/textarea"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "P9's Solid Glass Kbd: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "P9's Solid Glass Popover: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "P9's Solid Glass Resizable: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "react-resizable-panels"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "P9's Solid Glass Textarea: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "P9's Solid Glass Toast: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "P9's Solid Glass Toggle: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "P9's Solid Glass Toggle Group: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/toggle"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "P9's Solid Glass Tooltip: Base UI, base-nova.",
+      "files": [
+        {
+          "path": "_engine/registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
       ]
     }
   ]

@@ -3,6 +3,7 @@
 
 import type { Theme } from "@/lib/theme";
 import "./sisyphus.css";
+import "./solid-glass.css";
 
 export const theme: Theme = {
   id: "sisyphus",
@@ -10,5 +11,7 @@ export const theme: Theme = {
   note: "Full black and starlight blue on Solid Glass. P9's look.",
   dark: true,
   font: "inter",
+  // Solid Glass is its own glass: the glass effect (effect-glass) reuses --glass-blur and friends with other values.
+  effects: [],
   order: 2,
 };

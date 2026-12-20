@@ -13,7 +13,7 @@ const content = (name, file) => json(name).files.find((f) => f.path.endsWith(fil
 
 test("Sisyphus resolves every variable P9 /next does", async () => {
   const { chromium } = await import("playwright");
-  const dist = path.resolve("scratch/app/dist");
+  const dist = path.resolve("scratch/app/dist-test");
   const server = http.createServer((req, res) => {
     const file = path.join(dist, decodeURIComponent(new URL(req.url, "http://x").pathname));
     fs.readFile(file, (err, body) => {
@@ -47,6 +47,7 @@ test("Sisyphus resolves every variable P9 /next does", async () => {
     const differ = Object.keys(p9).filter((k) => p9[k] !== (sis[k] ?? "")).map((k) => `${k}\n    P9 /next: ${p9[k] || "(unset)"}\n    Sisyphus: ${sis[k] || "(unset)"}`);
     const extra = Object.keys(sis).filter((k) => !(k in p9) && sis[k]);
     console.log(`P9 /next variables: ${Object.keys(p9).length}; differ on Sisyphus: ${differ.length}`);
+    assert.ok(Object.keys(p9).length > 100, "too few variables read from P9 /next: the test page did not load");
     for (const d of differ) console.log("  " + d);
     console.log(`Set on Sisyphus only (DUWOP's own, not compared): ${extra.join(" ")}`);
     assert.equal(differ.length, 0, `${differ.length} variables differ`);

@@ -21,7 +21,7 @@ shadcn's Vite template ships (it sets light/dark itself and fights the DUWOP swi
 On a Vite app every theme comes anyway: the core also includes `classic` and Liquid (`theme-liquid`, which brings
 `effect-glass`), so the only question left is the extra effects (Popcorn). An Astro site still picks its themes.
 
-Skip the questions: `npx github:JudgeBreddd/DUWOP --themes outrun,linen --effects neon`. See the command
+Skip the questions: `npx github:JudgeBreddd/DUWOP --themes sisyphus,linen --effects neon`. See the command
 without installing anything: add `--dry-run`.
 
 **Add more later, any time:** `npx shadcn add @duwop/theme-<id> @duwop/effect-<id>`. The picker on your
@@ -32,18 +32,20 @@ Settings page finds them by itself; no config edit.
 - **Core (`@duwop/theme`, every app):** Duskwood (gold on deep ink, or ink on warm paper), light and dark;
   the Sun / Moon (light / dark) switch; AMOLED mode; 10 fonts, each size-adjusted so a line of text is the same
   width in every font.
-- **Add-on themes (`@duwop/theme-<id>`):** `midnight`, `ember`, `forest`, `synthwave`, `rose`, `arctic`,
-  `mono`, `outrun`, `cyberpunk`, `8bit`, `ascii`, `custom` (Roll the dice: a random palette), `daylight`,
-  `linen`, `liquid` (cool blue over soft colour washes, made for `effect-glass`).
+- **Add-on themes (`@duwop/theme-<id>`):** `sisyphus` (P9's look: full black, starlight blue, Solid Glass's
+  material on every component; dark only), `event-horizon-azure` (made for P9; dark only), `midnight`,
+  `synthwave`, `linen`, `liquid` (cool blue over soft colour washes, made for `effect-glass`).
 - **Add-on effects (`@duwop/effect-<id>`):** `underglow`, `ambient`, `motion` (needs `ambient`), `shine`,
   `horizon` (needs `ambient`), `neon`, `popcorn`, `glass` (Liquid glass). None is on by default. All of them stop moving for anyone
   whose system asks for reduced motion.
-- **Packs:** `gods` (Glamours of the Gods) and `command-center`. Install, then turn on in
+- **Packs:** `gods` (Glamours of the Gods), `command-center` and `aphrodite`. Install, then turn on in
   `lib/duwop-config.ts` with `extraThemes`.
 - **Parts:** `appearance` (Settings picker), `anymouse`, `bento`, `app-shell` (the one header and page nav every
   app with pages runs; see App shell).
-- **`classic`:** the 14 classic add-on themes (not `liquid`) and the six classic effects in one item: the look apps had before the
-  split, for moving an older app across.
+- **`classic`:** the kept classic add-on themes (Midnight, Synthwave, Linen) and the six classic effects in one item.
+- **Components (`@duwop/<name>`):** P9's Solid Glass components (Base UI, base-nova) and its agent-app parts, one
+  item each; on Sisyphus they wear Solid Glass's material. Made by `_engine/registry/tools/import/import-ui.py`;
+  every later change is made here, not in an app.
 
 ### Install by hand
 
@@ -265,5 +267,12 @@ Changed `app-shell.tsx`? Bump `SHELL_VERSION` in it before publishing: the build
 `outdated`, not `modified`. When a version is published, add it to `released` in that file: from then on the build
 stops if `app-shell.tsx` changes without a new `SHELL_VERSION`, so a published version's hash can't be overwritten.
 (Without npm: `npx -y shadcn@4 build && node _engine/registry/tools/shell-check/record-hashes.mjs`.)
+
+## Sources
+
+- P9 (`components/ui`, Solid Glass as P9 ships it, `/next`'s tokens): the commit per group is in
+  `_engine/registry/ui/SOURCE`; Sisyphus's tokens came from P9 `1a98ad9f` (`test/fixtures/p9/SOURCE`).
+- [Solid Glass](https://github.com/deeplethe/solid-glass) (MIT, DeepLethe), commit `6e8903e`: see `LICENSE`.
+- shadcn/ui's base-nova components (MIT).
 
 MIT licence.

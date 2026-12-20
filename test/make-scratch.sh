@@ -27,7 +27,7 @@ test -f src/lib/duwop/themes/sisyphus.css && test -f src/lib/duwop.css
 mkdir -p p9src
 cp -r "$root/test/fixtures/p9/src/." p9src/
 page=$(cat "$root/test/page.html")
-printf '<!doctype html><html class="dark" data-theme="sisyphus"><head><meta charset="utf-8"><link rel="stylesheet" href="/%s"><link rel="stylesheet" href="/src/lib/duwop/themes/sisyphus.css"></head>%s</html>\n' "$css" "$page" > sisyphus.html
+printf '<!doctype html><html class="dark" data-theme="sisyphus"><head><meta charset="utf-8"><link rel="stylesheet" href="/%s"><link rel="stylesheet" href="/src/lib/duwop/themes/sisyphus.css"><link rel="stylesheet" href="/src/lib/duwop/themes/solid-glass.css"></head>%s</html>\n' "$css" "$page" > sisyphus.html
 printf '<!doctype html><html class="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="/p9src/styles/next.css"></head>%s</html>\n' "$page" > p9.html
 cat > vite.test.config.mjs <<'JS'
 import path from "node:path";
@@ -36,8 +36,18 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  build: { rollupOptions: { input: { p9: "p9.html", sisyphus: "sisyphus.html" } } },
+  build: { outDir: "dist-test", rollupOptions: { input: { p9: "p9.html", sisyphus: "sisyphus.html" } } },
 });
 JS
 npx vite build --config vite.test.config.mjs
-ls dist
+ls dist-test
+# Every component item (_engine/registry/ui) into the same app, then the app's own build (tsc -b type-checks every
+# installed file, then vite build). The result is read by test/install.test.mjs, so a failure shows as a failed test.
+items=$(node -p 'require(process.argv[1]).items.filter((i) => i.files?.some((f) => f.path.startsWith("_engine/registry/ui/"))).map((i) => "@duwop/" + i.name).join(" ")' "$root/registry.json")
+echo "== adding: $items"
+npx shadcn add -y -o $items
+set +e
+npm run build > build-app.log 2>&1
+echo $? > build-app.rc
+set -e
+tail -25 build-app.log
