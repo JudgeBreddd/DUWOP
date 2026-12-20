@@ -846,6 +846,328 @@
       "dependencies": [
         "@base-ui/react"
       ]
+    },
+    {
+      "name": "ask-card",
+      "type": "registry:ui",
+      "title": "Ask Card",
+      "description": "P9's Ask Card, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/ask-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "P9's Composer, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/composer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/dropdown-menu"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "context-ring",
+      "type": "registry:ui",
+      "title": "Context Ring",
+      "description": "P9's Context Ring, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/context-ring.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/popover"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Diff View",
+      "description": "P9's Diff View, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/diff-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "focus-switcher",
+      "type": "registry:ui",
+      "title": "Focus Switcher",
+      "description": "P9's Focus Switcher, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/focus-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ]
+    },
+    {
+      "name": "goal-bar",
+      "type": "registry:ui",
+      "title": "Goal Bar",
+      "description": "P9's Goal Bar, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/goal-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "macro-card",
+      "type": "registry:ui",
+      "title": "Macro Card",
+      "description": "P9's Macro Card, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/macro-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/kbd"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "model-menu",
+      "type": "registry:ui",
+      "title": "Model Menu",
+      "description": "P9's Model Menu, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/model-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/collapsible",
+        "@duwop/command",
+        "@duwop/popover",
+        "@duwop/toggle-group"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:ui",
+      "title": "Panel",
+      "description": "P9's Panel, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "project-switcher",
+      "type": "registry:ui",
+      "title": "Project Switcher",
+      "description": "P9's Project Switcher, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/project-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/command",
+        "@duwop/popover"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "server-picker",
+      "type": "registry:ui",
+      "title": "Server Picker",
+      "description": "P9's Server Picker, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/server-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/dropdown-menu"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-nav",
+      "type": "registry:ui",
+      "title": "Sidebar Nav",
+      "description": "P9's Sidebar Nav, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/sidebar-nav.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/collapsible",
+        "@duwop/tooltip",
+        "@duwop/use-now"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "status-glyph",
+      "type": "registry:ui",
+      "title": "Status Glyph",
+      "description": "P9's Status Glyph, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/status-glyph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "P9's Tag, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "tool-steps",
+      "type": "registry:ui",
+      "title": "Tool Steps",
+      "description": "P9's Tool Steps, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/tool-steps.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/diff-view"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "turn-status",
+      "type": "registry:ui",
+      "title": "Turn Status",
+      "description": "P9's Turn Status, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/turn-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/status-glyph"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "usage-pace",
+      "type": "registry:ui",
+      "title": "Usage Pace",
+      "description": "P9's Usage Pace, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/usage-pace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-now",
+      "type": "registry:ui",
+      "title": "Use Now",
+      "description": "P9's Use Now, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/use-now.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workspace-panel",
+      "type": "registry:ui",
+      "title": "Workspace Panel",
+      "description": "P9's Workspace Panel, an agent-app part (Solid Glass).",
+      "files": [
+        {
+          "path": "_engine/registry/ui/workspace-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@duwop/button",
+        "@duwop/collapsible",
+        "@duwop/dropdown-menu",
+        "@duwop/panel",
+        "@duwop/status-glyph"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

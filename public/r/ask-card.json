@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ask-card",
+  "title": "Ask Card",
+  "description": "P9's Ask Card, an agent-app part (Solid Glass).",
+  "files": [
+    {
+      "path": "_engine/registry/ui/ask-card.tsx",
+      "content": "import type { ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A decision the agent has put to the user: the question, and its choices as\n * buttons when it gave any. Once the conversation has moved on, leave\n * `onAnswer` out: the choices are then no longer offered, and the card stays\n * as a record of what was asked. A question asked as a form puts the form in\n * `children`, drawn under the question.\n */\nfunction AskCard({\n  question,\n  options = [],\n  onAnswer,\n  eyebrow = \"Needs your decision\",\n  className,\n  children,\n}: {\n  question: string\n  options?: string[]\n  onAnswer?: (option: string) => void\n  eyebrow?: string\n  className?: string\n  children?: ReactNode\n}) {\n  return (\n    <div data-slot=\"ask-card\" className={cn(\"glass-panel rounded-md px-3.5 py-3\", className)}>\n      <p className=\"text-[11.5px] text-status-interrupted\">{eyebrow}</p>\n      <p className=\"mt-1 text-[14px] leading-relaxed whitespace-pre-wrap\">{question}</p>\n      {children}\n      {options.length > 0 && (\n        <div className=\"mt-2.5 flex flex-wrap gap-1.5\">\n          {options.map((option) => (\n            <button\n              key={option}\n              type=\"button\"\n              disabled={!onAnswer}\n              onClick={() => onAnswer?.(option)}\n              className=\"glass-chosen h-7 rounded-sm px-2.5 text-[12.5px] text-foreground/90 transition-colors outline-none hover:bg-foreground/[0.12] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50\"\n            >\n              {option}\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { AskCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

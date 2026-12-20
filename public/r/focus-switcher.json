@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-switcher",
+  "title": "Focus Switcher",
+  "description": "P9's Focus Switcher, an agent-app part (Solid Glass).",
+  "registryDependencies": [
+    "@duwop/button"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/ui/focus-switcher.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\nexport type FocusMode = \"chat\" | \"dev\" | \"mission\" | \"bento\"\n\nexport type FocusItem = {\n  id: FocusMode\n  label: string\n  shortcut?: string\n}\n\nconst DEFAULT_ITEMS: FocusItem[] = [\n  { id: \"chat\", label: \"Chat\", shortcut: \"Ctrl 1\" },\n  { id: \"dev\", label: \"Dev\", shortcut: \"Ctrl 2\" },\n  { id: \"bento\", label: \"Bento\" },\n]\n\nexport function FocusSwitcher({\n  value,\n  onValueChange,\n  items = DEFAULT_ITEMS,\n  className,\n}: {\n  value: FocusMode\n  onValueChange: (next: FocusMode) => void\n  items?: FocusItem[]\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"focus-switcher\"\n      role=\"group\"\n      aria-label=\"Focus mode\"\n      className={cn(\n        \"inline-flex items-center gap-0.5 rounded-lg border border-ring bg-panel p-0.5\",\n        className\n      )}\n    >\n      {items.map((item) => {\n        const active = item.id === value\n        return (\n          <Button\n            key={item.id}\n            type=\"button\"\n            variant={active ? \"default\" : \"ghost\"}\n            size=\"xs\"\n            aria-pressed={active}\n            title={item.shortcut ? `${item.label} (${item.shortcut})` : item.label}\n            onClick={() => onValueChange(item.id)}\n            className={cn(\n              \"h-6 rounded-md px-3 text-[12.5px] font-medium transition-colors\",\n              active\n                ? \"bg-primary text-primary-foreground shadow-none hover:bg-primary/90\"\n                : \"text-muted-foreground hover:bg-accent hover:text-foreground\"\n            )}\n          >\n            {item.label}\n          </Button>\n        )\n      })}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

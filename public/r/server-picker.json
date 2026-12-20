@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "server-picker",
+  "title": "Server Picker",
+  "description": "P9's Server Picker, an agent-app part (Solid Glass).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@duwop/button",
+    "@duwop/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/ui/server-picker.tsx",
+      "content": "import { ChevronDownIcon, ServerIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\nexport type ServerOption = {\n  id: string\n  label: string\n  status: \"online\" | \"offline\" | \"connecting\"\n  detail?: string\n}\n\nexport function ServerPicker({\n  value,\n  options,\n  onValueChange,\n  className,\n}: {\n  value: string\n  options: ServerOption[]\n  onValueChange: (id: string) => void\n  className?: string\n}) {\n  const current = options.find((o) => o.id === value) ?? options[0]\n  const dotClass =\n    current?.status === \"online\"\n      ? \"bg-success\"\n      : current?.status === \"connecting\"\n        ? \"bg-status-interrupted\"\n        : \"bg-destructive\"\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger\n        render={\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            size=\"sm\"\n            data-slot=\"server-picker\"\n            className={cn(\n              \"h-7 gap-2 rounded-lg border-border bg-panel px-2.5 text-[12.5px] font-medium text-foreground hover:border-ring/60 hover:bg-accent\",\n              className\n            )}\n          />\n        }\n      >\n        <span className={cn(\"size-2 shrink-0 rounded-full\", dotClass)} aria-hidden=\"true\" />\n        <span className=\"truncate\">{current?.label ?? \"Local\"}</span>\n        <ChevronDownIcon className=\"size-3.5 text-muted-foreground\" />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\" className=\"min-w-52\">\n        <DropdownMenuLabel className=\"flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-muted-foreground\">\n          <ServerIcon className=\"size-3\" />\n          Machines\n        </DropdownMenuLabel>\n        <DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>\n          {options.map((opt) => (\n            <DropdownMenuRadioItem key={opt.id} value={opt.id} className=\"gap-2\">\n              <span\n                className={cn(\n                  \"size-1.5 shrink-0 rounded-full\",\n                  opt.status === \"online\"\n                    ? \"bg-success\"\n                    : opt.status === \"connecting\"\n                      ? \"bg-status-interrupted\"\n                      : \"bg-destructive\"\n                )}\n                aria-hidden=\"true\"\n              />\n              <span className=\"min-w-0 flex-1 truncate\">{opt.label}</span>\n              {opt.detail && (\n                <span className=\"text-[11px] text-muted-foreground tabular-nums\">{opt.detail}</span>\n              )}\n            </DropdownMenuRadioItem>\n          ))}\n        </DropdownMenuRadioGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
