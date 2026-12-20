@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci && npm run build
+      - run: npm install && npm run build
       - run: bash test/make-scratch.sh
         env:
           DUWOP_NPM_CACHE: ${{ runner.temp }}/npm-cache
