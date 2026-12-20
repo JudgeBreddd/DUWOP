@@ -12,3 +12,5 @@ HANDOFF.md
 *.png
 *.env
 .impeccable/
+scratch/
+package-lock.json

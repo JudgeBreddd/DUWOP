@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:item",
       "title": "DUWOP theme",
-      "description": "Our shared look: 15 themes (incl. a random palette roller), AMOLED, 6 effects and 10 width-matched fonts, switched by attributes on <html>.",
+      "description": "Our shared look: 4 core themes (add-on packs add more), AMOLED, 6 effects and 10 width-matched fonts, switched by attributes on <html>.",
       "files": [
         {
           "path": "_engine/registry/theme/duwop.css",
@@ -30,7 +30,7 @@
       "name": "appearance",
       "type": "registry:component",
       "title": "DUWOP Appearance picker",
-      "description": "Settings panel for theme, AMOLED, font and effects, with the palette dice. Shows only the themes the app allows.",
+      "description": "Settings panel for theme, AMOLED, font and effects. Shows only the themes the app allows.",
       "dependencies": [
         "lucide-react"
       ],
@@ -155,6 +155,50 @@
       ],
       "css": {
         "@import \"@/lib/aphrodite.css\"": {}
+      }
+    },
+    {
+      "name": "sisyphus",
+      "type": "registry:item",
+      "title": "Sisyphus",
+      "description": "P9's look, dark only: full black and starlight blue on Solid Glass tokens. Import sisyphus and append it to extraThemes in duwop-config.",
+      "registryDependencies": [
+        "@duwop/theme"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/sisyphus/sisyphus.css",
+          "type": "registry:lib"
+        },
+        {
+          "path": "_engine/registry/sisyphus/sisyphus.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "css": {
+        "@import \"@/lib/sisyphus.css\"": {}
+      }
+    },
+    {
+      "name": "event-horizon-azure",
+      "type": "registry:item",
+      "title": "Event Horizon Azure",
+      "description": "Dark only: near-black navy, violet structure, azure behaviour, amber literals. Made for P9. Import eventHorizonAzure and append it to extraThemes in duwop-config.",
+      "registryDependencies": [
+        "@duwop/theme"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/event-horizon-azure/event-horizon-azure.css",
+          "type": "registry:lib"
+        },
+        {
+          "path": "_engine/registry/event-horizon-azure/event-horizon-azure.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "css": {
+        "@import \"@/lib/event-horizon-azure.css\"": {}
       }
     },
     {

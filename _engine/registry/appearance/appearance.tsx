@@ -3,8 +3,7 @@
 // applyLook, which also saves it to localStorage. onChange fires only when the user picks something, so an
 // app can save the look to its own server there without echoing its own applyLook calls back.
 
-import { Dices } from "lucide-react";
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -17,8 +16,6 @@ import {
   type Look,
   loadLook,
   lookForTheme,
-  paletteVars,
-  rollPalette,
 } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -54,17 +51,11 @@ export function Appearance({
               key={t.id}
               type="button"
               // A theme brings its own font and effects; they can still be changed below.
-              onClick={() =>
-                change({
-                  ...lookForTheme(t.id, look),
-                  palette: t.id === "custom" ? (look.palette ?? rollPalette()) : look.palette,
-                })
-              }
+              onClick={() => change(lookForTheme(t.id, look))}
               aria-pressed={look.theme === t.id}
               // The preview carries the theme itself (and AMOLED), so it shows the real colours.
               data-theme={t.id}
               data-amoled={look.amoled ? "" : undefined}
-              style={t.id === "custom" && look.palette ? (paletteVars(look.palette) as CSSProperties) : undefined}
               className={cn(
                 isDark(t, look.mode) && "dark",
                 "rounded-xl border bg-background p-3 text-left text-foreground transition-shadow",
@@ -75,22 +66,12 @@ export function Appearance({
                 <span className="size-4 rounded-full bg-primary" />
                 <span className="size-4 rounded-full" style={{ background: "var(--glow2)" }} />
                 <span className="size-4 rounded-full bg-card ring-1 ring-border" />
-                {t.id === "custom" && <Dices className="ml-auto size-4 text-muted-foreground" aria-hidden />}
               </div>
               <p className="mt-2 text-sm font-medium">{t.name}</p>
               <p className="max-w-prose text-xs text-muted-foreground">{t.note}</p>
             </button>
           ))}
         </div>
-        {look.theme === "custom" && (
-          <button
-            type="button"
-            onClick={() => change({ palette: rollPalette() })}
-            className="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm hover:ring-1 hover:ring-primary/50"
-          >
-            <Dices className="size-4" aria-hidden /> Roll again
-          </button>
-        )}
         <p className="text-sm text-muted-foreground">
           Picking a theme also sets its own font and effects. You can change them below.
         </p>

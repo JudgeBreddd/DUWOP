@@ -110,7 +110,7 @@ Surfaces step up in lightness: background, card, raised. Opt cards into effects 
 
 ## Shapes
 
-Corners follow `--radius`, which some themes change (8-bit, ASCII and Cyberpunk are square). Use the
+Corners follow `--radius`, which some themes change (Linen is softer, Sisyphus rounder). Use the
 `rounded-*` utilities, never fixed pixel radii.
 
 ## Components
@@ -121,7 +121,7 @@ shadcn/ui components, themed by DUWOP. <List this app's signature components her
 
 ### Do:
 
-- Check new screens in at least Duskwood, Daylight and 8-bit: dark, light and square-cornered.
+- Check new screens in at least Duskwood, Linen and Sisyphus: dark, light, and P9's Solid Glass look.
 - Keep motion behind the effects switches, so reduced motion turns it off.
 
 ### Don't:

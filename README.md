@@ -4,11 +4,12 @@ Our shadcn registry: the shared pieces every app, site and service we build star
 
 ## Theme
 
-15 themes, an AMOLED mode, 6 effects and 10 fonts, all switched by attributes on `<html>`.
+4 core themes, add-on theme packs, an AMOLED mode, 6 effects and 10 fonts, all switched by attributes on `<html>`.
 
-- **Dark:** Trove (gold on ink, the default), Midnight, Ember, Forest, Synthwave, Rose, Arctic, Mono,
-  Outrun, Cyberpunk, 8-bit, ASCII, and Roll the dice (a random palette).
-- **Light:** Daylight, Linen.
+- **Core, dark:** Duskwood (gold on ink, the default), Midnight, Synthwave.
+- **Core, light:** Linen.
+- **Packs:** Sisyphus (`@duwop/sisyphus`, P9's look: full black and starlight blue on Solid Glass, dark only),
+  Event Horizon Azure (`@duwop/event-horizon-azure`), Command Center, Aphrodite, Glamours of the Gods.
 - **Effects:** Underglow, Ambient glow, Drifting glow, Shine, Horizon, Neon. All of them stop moving for
   anyone whose system asks for reduced motion.
 - **Fonts:** Inter, System, Outfit, Space Grotesk, Lexend, Atkinson Hyperlegible, Nunito, JetBrains Mono,
@@ -19,7 +20,7 @@ Our shadcn registry: the shared pieces every app, site and service we build star
 In an app that already has shadcn set up, add the registry to `components.json` once:
 
 ```json
-"registries": { "@duwop": "https://raw.githubusercontent.com/itsdankai/DUWOP/main/public/r/{name}.json" }
+"registries": { "@duwop": "https://raw.githubusercontent.com/JudgeBreddd/DUWOP/main/public/r/{name}.json" }
 ```
 
 Then:
@@ -33,7 +34,7 @@ npx shadcn add @duwop/theme @duwop/appearance @duwop/boot-astro @duwop/design-do
 |---|---|
 | `theme` | `src/duwop.css` (imported into your main CSS for you), `lib/theme.ts`, `lib/duwop-config.ts` |
 | `appearance` | `components/appearance.tsx`: drop `<Appearance />` on a Settings page |
-| `boot` | `public/duwop-boot.js`. In `index.html` `<head>`, first thing: `<script src="/duwop-boot.js" data-key="duwop-look"></script>` (use your config's `storageKey`) |
+| `boot` | `public/duwop-boot.js`. In `index.html` `<head>`, first thing: `<script src="/duwop-boot.js" data-key="duwop-look"></script>` (use your config's `storageKey`). Add `data-themes` and `data-effects` (JSON lists of your theme and effect ids) so a look saved under a removed theme loads as the default |
 | `boot-astro` | `boot` plus `components/DuwopBoot.astro`: put `<DuwopBoot />` first in your layout's `<head>` |
 | `design-docs` | Starter `PRODUCT.md` and `DESIGN.md` for Impeccable |
 
@@ -115,3 +116,9 @@ npm run build   # writes public/r/*.json
 ```
 
 MIT licence.
+
+## Sources
+
+- Sisyphus and Event Horizon Azure come from P9 (`JudgeBreddd/P9`) at commit `1a98ad9f`. Sisyphus is built from P9's
+  `apps/web/src/solid-glass.css` (`:root`, then `.dark`) and `apps/web/src/styles/next.css` (`.dark`), later values winning.
+- P9's Solid Glass tokens come from `deeplethe/solid-glass` (MIT) at `6e8903e`.
