@@ -2,8 +2,11 @@
   "name": "duwop",
   "private": true,
   "license": "MIT",
+  "bin": {
+    "duwop": "_engine/registry/tools/new-app/new-app.mjs"
+  },
   "scripts": {
-    "build": "shadcn build",
+    "build": "shadcn build && node _engine/registry/tools/shell-check/record-hashes.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {

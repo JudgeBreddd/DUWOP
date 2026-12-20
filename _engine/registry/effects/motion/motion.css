@@ -1,0 +1,14 @@
+/* Drifting glow (@duwop/effect-motion): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
+
+/* Drifting glow: the ambient wash slowly moves (only for people who haven't asked for less motion). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx~="motion"] .fx-ambient::before {
+    animation: fx-drift 45s ease-in-out infinite alternate;
+  }
+}
+@keyframes fx-drift {
+  to {
+    transform: translate(7%, -5%) rotate(10deg) scale(1.12);
+  }
+}

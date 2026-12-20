@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-linen",
+  "title": "DUWOP theme: Linen",
+  "description": "Scandi neutrals: oat, clay and sage. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/linen/linen.ts",
+      "content": "// Linen (@duwop/theme-linen): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./linen.css\";\n\nexport const theme: Theme = {\n  id: \"linen\",\n  name: \"Linen\",\n  note: \"Scandi neutrals: oat, clay and sage.\",\n  dark: false,\n  font: \"outfit\",\n  display: \"Fraunces\",\n  order: 14,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/linen.ts"
+    },
+    {
+      "path": "_engine/registry/themes/linen/linen.css",
+      "content": "/* Linen (@duwop/theme-linen): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* Linen: organic modern / Scandi neutrals. Warm oat paper, clay accent, sage second glow, soft corners. */\n[data-theme=\"linen\"]:not(.dark) {\n  --nh: 75;\n  --nc: 0.012;\n  --primary: oklch(0.5 0.1 45);\n  --glow2: oklch(0.62 0.06 140);\n  --radius: 1rem;\n}\n\n/* A display font has its own proportions: the body font's size equaliser (--app-font-adjust) would shrink it. */\n[data-theme=\"linen\"] .fx-title {\n  font-size-adjust: none;\n}\n\n/* Linen: a soft serif title, like a printed catalogue. */\n[data-theme=\"linen\"]:not(.dark) .fx-title {\n  color: var(--primary);\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/linen.css"
+    }
+  ],
+  "type": "registry:item"
+}

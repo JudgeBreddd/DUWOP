@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "classic",
+  "title": "DUWOP classic set",
+  "description": "Every theme and effect the old all-in-one theme had (14 add-on themes, 6 effects; not popcorn). For moving an app onto the split registry with nothing lost. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "registryDependencies": [
+    "@duwop/theme-midnight",
+    "@duwop/theme-ember",
+    "@duwop/theme-forest",
+    "@duwop/theme-synthwave",
+    "@duwop/theme-rose",
+    "@duwop/theme-arctic",
+    "@duwop/theme-mono",
+    "@duwop/theme-outrun",
+    "@duwop/theme-cyberpunk",
+    "@duwop/theme-8bit",
+    "@duwop/theme-ascii",
+    "@duwop/theme-custom",
+    "@duwop/theme-daylight",
+    "@duwop/theme-linen",
+    "@duwop/effect-underglow",
+    "@duwop/effect-ambient",
+    "@duwop/effect-motion",
+    "@duwop/effect-shine",
+    "@duwop/effect-horizon",
+    "@duwop/effect-neon"
+  ],
+  "type": "registry:item"
+}

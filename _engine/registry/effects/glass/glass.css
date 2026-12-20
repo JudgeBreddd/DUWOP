@@ -1,0 +1,186 @@
+/* Liquid glass (@duwop/effect-glass): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit.
+
+   Glass is for the controls that float over content (Apple's rule): the header, navigation (tabs, a floating
+   .fx-glass bar), buttons, menus and dialogs. Cards get plain frost. Any other element can opt in with .fx-glass.
+   Fallback ladder, best first:
+     1. desktop Chromium: frost plus edge refraction on small surfaces (glass.ts sets data-glass="refract")
+     2. Safari, Firefox, phones: frost (blur + saturate), never see-through
+     3. no backdrop-filter, or the device asks for less transparency: solid
+   Text: foreground text on glass keeps 4.5:1 over any backdrop (phase 12 test). Accent-coloured small text does not
+   in light mode, so mark the active item with a lighter pill and the accent on its icon, not on its label.
+   No motion, so nothing to switch off for reduced motion. A theme can retune the glass with the --glass-* tokens
+   (see theme-liquid). */
+
+[data-fx~="glass"] {
+  --glass-tint: color-mix(in oklch, var(--background) 74%, transparent);
+  /* Menus, dialogs and sheets carry reading text, so they are denser than bars. */
+  --glass-panel: color-mix(in oklch, var(--popover) 88%, transparent);
+  --glass-frost: color-mix(in oklch, var(--card) 76%, transparent);
+  --glass-solid: var(--card);
+  /* Button fills; the fallbacks below set them solid. */
+  --glass-hover: color-mix(in oklch, var(--background) 78%, transparent);
+  --glass-primary: color-mix(in oklch, var(--primary) 92%, transparent);
+  --glass-primary-hover: color-mix(in oklch, var(--primary) 96%, transparent);
+  --glass-blur: 16px;
+  --glass-sat: 170%;
+  /* The lit top edge and the faint rim that make it read as a pane, not a tint. */
+  --glass-edge: color-mix(in oklch, white 55%, transparent);
+  --glass-rim: color-mix(in oklch, var(--foreground) 10%, transparent);
+  --glass-sheen: color-mix(in oklch, white 22%, transparent);
+  --glass-shadow: 0 10px 30px -14px color-mix(in oklch, black 35%, transparent);
+}
+.dark[data-fx~="glass"] {
+  --glass-edge: color-mix(in oklch, white 22%, transparent);
+  --glass-rim: color-mix(in oklch, white 9%, transparent);
+  --glass-sheen: color-mix(in oklch, white 7%, transparent);
+  --glass-shadow: 0 12px 32px -14px color-mix(in oklch, black 70%, transparent);
+}
+
+/* ---- Glass: bars, nav, menus, dialogs ---- */
+[data-fx~="glass"]
+  :is(
+    header:not(:where([data-slot])),
+    .fx-glass,
+    [data-slot="tabs-list"]:not(:where([data-variant="line"])),
+    [data-slot="navigation-menu-viewport"],
+    [data-slot="menubar"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="menubar-content"],
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="drawer-content"]
+  ) {
+  background-color: var(--glass-tint);
+  background-image: linear-gradient(180deg, var(--glass-sheen), transparent 55%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-color: var(--glass-rim);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim),
+    var(--glass-shadow);
+}
+[data-fx~="glass"]
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="menubar-content"],
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="drawer-content"]
+  ) {
+  background-color: var(--glass-panel);
+}
+/* Text on glass keeps 4.5:1: shadcn's inactive tabs are 60% foreground, too faint over a bright backdrop. */
+[data-fx~="glass"] [data-slot="tabs-trigger"]:not([data-active]):not([data-state="active"]) {
+  color: color-mix(in oklch, var(--foreground) 80%, transparent);
+}
+/* A header is a full-width bar: the lit edge goes along its bottom too, no float shadow. */
+[data-fx~="glass"] header:not(:where([data-slot])) {
+  box-shadow:
+    inset 0 -1px 0 0 var(--glass-rim),
+    inset 0 1px 0 0 var(--glass-edge);
+}
+
+/* ---- Buttons: filled ones become tinted glass, outline and secondary clear glass. Ghost and link stay flat.
+   Keyed on shadcn's variant classes (bg-primary, bg-background, bg-secondary): a renamed variant stays flat.
+   Buttons inside a glass header blur the header, not the page (a backdrop-filter parent is their backdrop). ---- */
+[data-fx~="glass"] [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary) {
+  -webkit-backdrop-filter: blur(10px) saturate(var(--glass-sat));
+  backdrop-filter: blur(10px) saturate(var(--glass-sat));
+  background-image: linear-gradient(180deg, var(--glass-sheen), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim),
+    0 4px 14px -8px color-mix(in oklch, black 45%, transparent);
+}
+[data-fx~="glass"] [data-slot="button"].bg-primary {
+  background-color: var(--glass-primary);
+  background-image: none;
+}
+[data-fx~="glass"] [data-slot="button"].bg-primary:hover {
+  background-color: var(--glass-primary-hover);
+}
+[data-fx~="glass"] [data-slot="button"]:is(.bg-background, .bg-secondary) {
+  background-color: var(--glass-tint);
+  border-color: transparent;
+}
+[data-fx~="glass"] [data-slot="button"]:is(.bg-background, .bg-secondary):hover {
+  background-color: var(--glass-hover);
+}
+/* The glass shadows above replace shadcn's focus ring (also a box-shadow), so put a ring back. */
+[data-fx~="glass"] [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary):focus-visible {
+  border-color: var(--ring);
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent),
+    inset 0 1px 0 0 var(--glass-edge);
+}
+
+/* ---- Cards: plain frost, as Apple does for content ---- */
+[data-fx~="glass"] [data-slot="card"] {
+  background-color: var(--glass-frost);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--glass-rim);
+}
+
+/* ---- 1. Edge refraction: desktop Chromium only (glass.ts checks), small surfaces only. A lighter frost here,
+   so the bend at the rim shows; never when the device asks for less transparency. ---- */
+@media not (prefers-reduced-transparency: reduce) {
+  [data-fx~="glass"][data-glass="refract"]
+    :is(.fx-glass, [data-slot="tabs-list"]:not(:where([data-variant="line"])), [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary)) {
+    backdrop-filter: url(#duwop-glass) blur(4px) saturate(var(--glass-sat));
+  }
+}
+
+/* ---- 3. Solid: no backdrop-filter, or the device asks for less transparency ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-fx~="glass"] {
+    --glass-tint: var(--glass-solid) !important;
+    --glass-frost: var(--glass-solid) !important;
+    --glass-panel: var(--popover) !important;
+    --glass-hover: var(--glass-solid) !important;
+    --glass-primary: var(--primary) !important;
+    --glass-primary-hover: var(--primary) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  /* !important so a theme's retuned glass tokens (theme-liquid) can't keep it see-through. */
+  [data-fx~="glass"] {
+    --glass-tint: var(--glass-solid) !important;
+    --glass-frost: var(--glass-solid) !important;
+    --glass-panel: var(--popover) !important;
+    --glass-hover: var(--glass-solid) !important;
+    --glass-primary: var(--primary) !important;
+    --glass-primary-hover: var(--primary) !important;
+    --glass-sheen: transparent !important;
+  }
+  [data-fx~="glass"]
+    :is(
+      header:not(:where([data-slot])),
+      .fx-glass,
+      [data-slot="tabs-list"],
+      [data-slot="navigation-menu-viewport"],
+      [data-slot="menubar"],
+      [data-slot$="-content"],
+      [data-slot="card"],
+      [data-slot="button"]
+    ) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

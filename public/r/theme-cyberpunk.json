@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-cyberpunk",
+  "title": "DUWOP theme: Cyberpunk",
+  "description": "Hazard yellow and cyan, hard edges. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/cyberpunk/cyberpunk.ts",
+      "content": "// Cyberpunk (@duwop/theme-cyberpunk): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./cyberpunk.css\";\n\nexport const theme: Theme = {\n  id: \"cyberpunk\",\n  name: \"Cyberpunk\",\n  note: \"Hazard yellow and cyan, hard edges.\",\n  dark: true,\n  font: \"chakra\",\n  effects: [\"underglow\", \"neon\"],\n  display: \"Orbitron\",\n  order: 9,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/cyberpunk.ts"
+    },
+    {
+      "path": "_engine/registry/themes/cyberpunk/cyberpunk.css",
+      "content": "/* Cyberpunk (@duwop/theme-cyberpunk): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* Cyberpunk: hazard yellow on near-black teal, cyan second glow, hard corners. Its look is under Personalities. */\n.dark[data-theme=\"cyberpunk\"] {\n  --nh: 200;\n  --nc: 0.03;\n  --primary: oklch(0.92 0.19 105);\n  --glow2: oklch(0.82 0.15 195);\n  --radius: 0px;\n}\n\n/* A display font has its own proportions: the body font's size equaliser (--app-font-adjust) would shrink it. */\n[data-theme=\"cyberpunk\"] .fx-title {\n  font-size-adjust: none;\n}\n\n/* Cyberpunk: glitched, upper-case titles; hazard stripes on cards; cut corners on buttons and image tiles. */\n.dark[data-theme=\"cyberpunk\"] .fx-title {\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n  background: none;\n  color: var(--primary);\n  text-shadow:\n    -2px 0 var(--glow2),\n    2px 0 oklch(0.65 0.26 350);\n}\n.dark[data-theme=\"cyberpunk\"] [data-slot=\"card\"] {\n  position: relative;\n  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);\n  border-color: color-mix(in oklch, var(--primary) 35%, transparent);\n}\n[data-theme=\"cyberpunk\"] [data-slot=\"card\"]::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 0 auto;\n  height: 4px;\n  background: repeating-linear-gradient(-45deg, var(--primary) 0 8px, transparent 8px 16px);\n  opacity: 0.85;\n}\n[data-theme=\"cyberpunk\"] :is([data-slot=\"button\"], .fx-lift > *) {\n  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));\n}\n[data-theme=\"cyberpunk\"] [data-slot=\"button\"] {\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/cyberpunk.css"
+    }
+  ],
+  "type": "registry:item"
+}

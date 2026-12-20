@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-daylight",
+  "title": "DUWOP theme: Daylight",
+  "description": "Light mode. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/daylight/daylight.ts",
+      "content": "// Daylight (@duwop/theme-daylight): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n// Its colours are Duskwood's light look, which lives in the core (duwop.css), so this file has no CSS of its own.\n\nimport type { Theme } from \"@/lib/theme\";\n\nexport const theme: Theme = {\n  id: \"daylight\",\n  name: \"Daylight\",\n  note: \"Light mode.\",\n  dark: false,\n  order: 13,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/daylight.ts"
+    }
+  ],
+  "type": "registry:item"
+}

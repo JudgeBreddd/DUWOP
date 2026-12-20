@@ -1,0 +1,207 @@
+/* DUWOP theme (@duwop/theme). The shared look for every app and site we build.
+   Everything is driven by attributes on <html>, set by lib/theme.ts (applyLook):
+     data-theme="<id>"  which theme (list and notes in lib/theme.ts)
+     class="dark"       on for dark themes
+     data-amoled        true-black background on any dark theme
+     data-fx="a b"      effects, space-separated
+     --app-font         the picked font (style on <html>)
+   Selectors aren't tied to <html>, so a theme preview is just an element with the same attributes.
+   Every theme selector has two parts (e.g. .dark[data-theme="x"]) so it outranks the app's own
+   :root / .dark tokens no matter which order the CSS loads in. Don't edit this file in an app:
+   pick themes in lib/duwop-config.ts instead, so every app stays in step. */
+
+/* ---- Fonts ---- */
+@theme {
+  --font-sans: var(--app-font, "Inter"), ui-sans-serif, system-ui, sans-serif;
+}
+html,
+body {
+  font-family: var(--app-font, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  /* Same text width whichever font is picked (lib/theme.ts sets the value per font). */
+  font-size-adjust: var(--app-font-adjust, none);
+}
+
+/* ---- Base ---- */
+
+/* The glow colours effects use, and the default corner radius. Each theme can override them. */
+[data-theme] {
+  --glow: var(--primary);
+  --glow2: var(--primary);
+}
+/* A saved theme this app doesn't have (removed add-on): Duskwood's neutral hue, so the boot paints near-Duskwood
+   instead of a blank page before the app swaps the look. Zero specificity: every theme's own --nh / --nc wins. */
+:where([data-theme]) {
+  --nh: 270;
+  --nc: 0.015;
+}
+.dark[data-theme],
+[data-theme]:not(.dark) {
+  --radius: 0.75rem;
+  /* shadcn's sidebar and chart tokens follow the theme too. */
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--primary);
+  --chart-2: var(--glow2);
+}
+
+/* Duskwood light (2026-11-29: Daylight's colours) and the Daylight add-on, which keeps them so saved looks still
+   work. Primary is deep enough to read as text on paper and carry white text (both 5.4:1, WCAG AA). */
+:is([data-theme="duskwood"], [data-theme="daylight"]):not(.dark) {
+  --background: oklch(0.985 0.004 85);
+  --foreground: oklch(0.2 0.02 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 270);
+  --primary: oklch(0.52 0.13 70);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.008 270);
+  --secondary-foreground: oklch(0.25 0.02 270);
+  --muted: oklch(0.95 0.008 270);
+  --muted-foreground: oklch(0.5 0.02 270);
+  --accent: oklch(0.94 0.02 80);
+  --accent-foreground: oklch(0.25 0.02 270);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.9 0.01 270);
+  --input: oklch(0.9 0.01 270);
+  --ring: oklch(0.52 0.13 70);
+}
+
+/* Duskwood: gold on deep ink. The house look and every app's default (named for DUWOP; was "Trove" until 2026-10-10). */
+.dark[data-theme="duskwood"] {
+  --background: oklch(0.16 0.015 270);
+  --foreground: oklch(0.95 0.01 85);
+  --card: oklch(0.2 0.018 270);
+  --card-foreground: oklch(0.95 0.01 85);
+  --popover: oklch(0.2 0.018 270);
+  --popover-foreground: oklch(0.95 0.01 85);
+  --primary: oklch(0.8 0.13 80);
+  --primary-foreground: oklch(0.18 0.02 270);
+  --secondary: oklch(0.26 0.02 270);
+  --secondary-foreground: oklch(0.95 0.01 85);
+  --muted: oklch(0.24 0.018 270);
+  --muted-foreground: oklch(0.68 0.02 270);
+  --accent: oklch(0.28 0.025 270);
+  --accent-foreground: oklch(0.95 0.01 85);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.8 0.13 80);
+  --glow2: oklch(0.6 0.1 280);
+}
+
+/* ---- Dark themes. Each one only picks a hue and chroma for its neutrals (--nh, --nc) and an accent;
+   this shared rule builds the rest, so they stay balanced. ---- */
+.dark[data-theme]:not([data-theme="duskwood"]) {
+  --background: oklch(0.155 var(--nc) var(--nh));
+  --foreground: oklch(0.96 calc(var(--nc) * 0.4) var(--nh));
+  --card: oklch(0.195 var(--nc) var(--nh));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.255 var(--nc) var(--nh));
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.235 var(--nc) var(--nh));
+  --muted-foreground: oklch(0.7 calc(var(--nc) * 0.8) var(--nh));
+  --accent: oklch(0.275 calc(var(--nc) * 1.2) var(--nh));
+  --accent-foreground: var(--foreground);
+  --primary-foreground: oklch(0.16 var(--nc) var(--nh));
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--primary);
+  --glow: var(--primary);
+}
+
+/* ---- Light themes other than Duskwood and Daylight: same idea as the dark rule, light values. ---- */
+[data-theme]:not(.dark):not([data-theme="daylight"], [data-theme="duskwood"]) {
+  --background: oklch(0.975 var(--nc) var(--nh));
+  --foreground: oklch(0.24 calc(var(--nc) * 1.6) var(--nh));
+  --card: oklch(0.993 calc(var(--nc) * 0.5) var(--nh));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.94 var(--nc) var(--nh));
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 var(--nc) var(--nh));
+  --muted-foreground: oklch(0.48 var(--nc) var(--nh));
+  --accent: oklch(0.92 calc(var(--nc) * 1.5) var(--nh));
+  --accent-foreground: var(--foreground);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.88 var(--nc) var(--nh));
+  --input: oklch(0.88 var(--nc) var(--nh));
+  --ring: var(--primary);
+  --glow: var(--primary);
+}
+
+/* ---- Personalities (2026-10-10): each theme looks the part, not just its colours ----
+   Builder: "we shouldn't dim it down, we should do more the opposite"; 8-bit and ASCII should look like pixel art
+   and a text terminal. Apps opt elements in with classes they already use:
+     .fx-title   a page title (gets the theme's title treatment and display font)
+     .fx-lift    a card or image tile (frames, cut corners)
+     .fx-meter   a thin progress bar's track, its fill the only child (shadcn's Progress is picked up by data-slot)
+   Everything here is static (no per-frame repaint) except the ASCII cursor blink, which only changes opacity. */
+
+/* Titles: the theme's display font, and a gradient from the main colour to the second glow on every dark theme.
+   Neon (an effect) takes over the colour when it's on. */
+.fx-title {
+  font-family: var(--app-display, inherit);
+}
+.dark[data-theme]:not([data-theme="mono"]):not([data-fx~="neon"]) .fx-title {
+  background: linear-gradient(100deg, var(--primary) 25%, var(--glow2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Colour themes: a hairline of the theme's colour on cards, so surfaces carry it too. */
+.dark[data-theme] [data-slot="card"] {
+  border-color: color-mix(in oklch, var(--primary) 22%, var(--border));
+}
+
+/* Duskwood: a gold title, light catching the top edge. */
+.dark[data-theme="duskwood"]:not([data-fx~="neon"]) .fx-title {
+  background: linear-gradient(180deg, oklch(0.95 0.08 95) 0%, var(--primary) 52%, oklch(0.62 0.13 65) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 oklch(0.3 0.06 60));
+}
+
+/* AMOLED: true black behind everything (pixels off on OLED screens), with surfaces just above black so
+   cards still read. Works on every dark theme. */
+.dark[data-theme][data-amoled] {
+  --background: oklch(0 0 0);
+  --card: oklch(0.13 var(--nc, 0.015) var(--nh, 270));
+  --popover: oklch(0.13 var(--nc, 0.015) var(--nh, 270));
+  --muted: oklch(0.17 var(--nc, 0.015) var(--nh, 270));
+  --secondary: oklch(0.2 var(--nc, 0.015) var(--nh, 270));
+  --accent: oklch(0.21 var(--nc, 0.015) var(--nh, 270));
+}
+
+/* ---- Effects: words in data-fx. Apps opt elements in with these classes:
+   .fx-lift      a card or image tile that lifts and glows (Underglow) and gets a sheen (Shine)
+   .fx-ambient   a <div> near the top of <body>: the backdrop for Ambient, Drifting and Horizon. Put one
+                 empty <div class="fx-horizon"> inside it for Horizon (2026-10-10)
+   .fx-neon      a heading or logo that glows like a neon tube (Neon)
+   .fx-title     a page title: each theme's title look and display font (see Personalities)
+   .fx-meter     a thin progress bar's track (its fill the only child); shadcn Progress needs nothing ---- */
+
+/* Anyone who asked their system for less motion gets none of it. The animations above only run under
+   no-preference; this turns off the hover movement too. */
+@media (prefers-reduced-motion: reduce) {
+  [data-fx] :is(.fx-lift, [data-slot="card"]) {
+    transition: none;
+    /* biome-ignore lint/complexity/noImportantStyles: must also stop an app's own hover lift (e.g. a Tailwind group-hover translate) for reduced motion */
+    translate: none !important;
+  }
+  [data-fx] .fx-lift::after {
+    display: none;
+  }
+}

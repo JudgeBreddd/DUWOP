@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-ember",
+  "title": "DUWOP theme: Ember",
+  "description": "Warm orange glow. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/ember/ember.ts",
+      "content": "// Ember (@duwop/theme-ember): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./ember.css\";\n\nexport const theme: Theme = {\n  id: \"ember\",\n  name: \"Ember\",\n  note: \"Warm orange glow.\",\n  dark: true,\n  order: 2,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/ember.ts"
+    },
+    {
+      "path": "_engine/registry/themes/ember/ember.css",
+      "content": "/* Ember (@duwop/theme-ember): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n.dark[data-theme=\"ember\"] {\n  --nh: 40;\n  --nc: 0.014;\n  --primary: oklch(0.72 0.18 45);\n  --glow2: oklch(0.6 0.2 25);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/ember.css"
+    }
+  ],
+  "type": "registry:item"
+}

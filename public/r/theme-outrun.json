@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-outrun",
+  "title": "DUWOP theme: Outrun",
+  "description": "80s arcade racer: sunset orange on violet. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/outrun/outrun.ts",
+      "content": "// Outrun (@duwop/theme-outrun): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./outrun.css\";\n\nexport const theme: Theme = {\n  id: \"outrun\",\n  name: \"Outrun\",\n  note: \"80s arcade racer: sunset orange on violet.\",\n  dark: true,\n  font: \"chakra\",\n  effects: [\"underglow\", \"ambient\", \"horizon\", \"motion\"],\n  order: 8,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/outrun.ts"
+    },
+    {
+      "path": "_engine/registry/themes/outrun/outrun.css",
+      "content": "/* Outrun (@duwop/theme-outrun): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* Outrun: 80s/90s arcade racer and space shooter. Sunset orange over deep violet, magenta second glow.\n   Pairs with the Horizon effect. */\n.dark[data-theme=\"outrun\"] {\n  --nh: 290;\n  --nc: 0.06;\n  --primary: oklch(0.78 0.17 55);\n  --glow2: oklch(0.65 0.26 340);\n}\n\n/* Outrun: chrome-and-sunset arcade title, italic and wide; cards sit on a neon strip. */\n.dark[data-theme=\"outrun\"] .fx-title {\n  font-size: 1.875rem;\n  font-weight: 700;\n  font-style: italic;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n}\n.dark[data-theme=\"outrun\"]:not([data-fx~=\"neon\"]) .fx-title {\n  background: linear-gradient(180deg, oklch(0.96 0.06 95) 0%, oklch(0.88 0.15 85) 38%, var(--primary) 55%, var(--glow2) 100%);\n  -webkit-background-clip: text;\n  background-clip: text;\n  filter: drop-shadow(0 2px 0 oklch(0.28 0.14 300)) drop-shadow(0 0 14px color-mix(in oklch, var(--glow2) 45%, transparent));\n}\n.dark[data-theme=\"outrun\"] [data-slot=\"card\"] {\n  border-bottom: 2px solid var(--glow2);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/outrun.css"
+    }
+  ],
+  "type": "registry:item"
+}

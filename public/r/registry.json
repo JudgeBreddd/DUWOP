@@ -7,41 +7,492 @@
       "name": "theme",
       "type": "registry:item",
       "title": "DUWOP theme",
-      "description": "Our shared look: 4 core themes (add-on packs add more), AMOLED, 6 effects and 10 width-matched fonts, switched by attributes on <html>.",
+      "description": "The core every app installs: Duskwood (light and dark), AMOLED, 10 width-matched fonts, the look engine (applyLook, the picker lists) and the Sun / Moon (light / dark) switch (components/mode-toggle.tsx: put <ModeToggle /> at the right of every page's header). Add themes and effects with @duwop/theme-<id> and @duwop/effect-<id>, or all the classic ones with @duwop/classic; they are found by themselves.",
       "files": [
         {
-          "path": "_engine/registry/theme/duwop.css",
+          "path": "_engine/registry/core/duwop.css",
           "type": "registry:lib"
         },
         {
-          "path": "_engine/registry/theme/theme.ts",
+          "path": "_engine/registry/core/theme.ts",
           "type": "registry:lib"
         },
         {
-          "path": "_engine/registry/theme/duwop-config.ts",
+          "path": "_engine/registry/core/duwop-config.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "_engine/registry/core/mode-toggle.tsx",
+          "type": "registry:component"
         }
       ],
       "css": {
         "@import \"@/lib/duwop.css\"": {}
-      }
+      },
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "classic",
+      "type": "registry:item",
+      "title": "DUWOP classic set",
+      "description": "Every theme and effect the old all-in-one theme had (14 add-on themes, 6 effects; not popcorn). For moving an app onto the split registry with nothing lost. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "registryDependencies": [
+        "@duwop/theme-midnight",
+        "@duwop/theme-ember",
+        "@duwop/theme-forest",
+        "@duwop/theme-synthwave",
+        "@duwop/theme-rose",
+        "@duwop/theme-arctic",
+        "@duwop/theme-mono",
+        "@duwop/theme-outrun",
+        "@duwop/theme-cyberpunk",
+        "@duwop/theme-8bit",
+        "@duwop/theme-ascii",
+        "@duwop/theme-custom",
+        "@duwop/theme-daylight",
+        "@duwop/theme-linen",
+        "@duwop/effect-underglow",
+        "@duwop/effect-ambient",
+        "@duwop/effect-motion",
+        "@duwop/effect-shine",
+        "@duwop/effect-horizon",
+        "@duwop/effect-neon"
+      ]
+    },
+    {
+      "name": "theme-midnight",
+      "type": "registry:item",
+      "title": "DUWOP theme: Midnight",
+      "description": "Electric blue, after dark. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/midnight/midnight.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/midnight.ts"
+        },
+        {
+          "path": "_engine/registry/themes/midnight/midnight.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/midnight.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-ember",
+      "type": "registry:item",
+      "title": "DUWOP theme: Ember",
+      "description": "Warm orange glow. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/ember/ember.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/ember.ts"
+        },
+        {
+          "path": "_engine/registry/themes/ember/ember.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/ember.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-forest",
+      "type": "registry:item",
+      "title": "DUWOP theme: Forest",
+      "description": "Deep green and emerald. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/forest/forest.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/forest.ts"
+        },
+        {
+          "path": "_engine/registry/themes/forest/forest.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/forest.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-synthwave",
+      "type": "registry:item",
+      "title": "DUWOP theme: Synthwave",
+      "description": "Neon pink and cyan. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/synthwave/synthwave.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/synthwave.ts"
+        },
+        {
+          "path": "_engine/registry/themes/synthwave/synthwave.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/synthwave.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-rose",
+      "type": "registry:item",
+      "title": "DUWOP theme: Rose",
+      "description": "Soft pink on plum. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/rose/rose.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/rose.ts"
+        },
+        {
+          "path": "_engine/registry/themes/rose/rose.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/rose.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-arctic",
+      "type": "registry:item",
+      "title": "DUWOP theme: Arctic",
+      "description": "Ice blue on slate. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/arctic/arctic.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/arctic.ts"
+        },
+        {
+          "path": "_engine/registry/themes/arctic/arctic.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/arctic.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-mono",
+      "type": "registry:item",
+      "title": "DUWOP theme: Mono",
+      "description": "Black and white, no colour. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/mono/mono.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/mono.ts"
+        },
+        {
+          "path": "_engine/registry/themes/mono/mono.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/mono.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-outrun",
+      "type": "registry:item",
+      "title": "DUWOP theme: Outrun",
+      "description": "80s arcade racer: sunset orange on violet. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/outrun/outrun.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/outrun.ts"
+        },
+        {
+          "path": "_engine/registry/themes/outrun/outrun.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/outrun.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-cyberpunk",
+      "type": "registry:item",
+      "title": "DUWOP theme: Cyberpunk",
+      "description": "Hazard yellow and cyan, hard edges. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/cyberpunk/cyberpunk.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/cyberpunk.ts"
+        },
+        {
+          "path": "_engine/registry/themes/cyberpunk/cyberpunk.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/cyberpunk.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-8bit",
+      "type": "registry:item",
+      "title": "DUWOP theme: 8-bit",
+      "description": "Pixel frames, arcade titles, cartridge colours. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/8bit/8bit.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/8bit.ts"
+        },
+        {
+          "path": "_engine/registry/themes/8bit/8bit.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/8bit.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-ascii",
+      "type": "registry:item",
+      "title": "DUWOP theme: ASCII",
+      "description": "Green phosphor terminal: text boxes, [ buttons ], scanlines. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/ascii/ascii.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/ascii.ts"
+        },
+        {
+          "path": "_engine/registry/themes/ascii/ascii.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/ascii.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-custom",
+      "type": "registry:item",
+      "title": "DUWOP theme: Roll the dice",
+      "description": "A random palette. Roll again for another. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/custom/custom.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/custom.ts"
+        },
+        {
+          "path": "_engine/registry/themes/custom/custom.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-daylight",
+      "type": "registry:item",
+      "title": "DUWOP theme: Daylight",
+      "description": "Light mode. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/daylight/daylight.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/daylight.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-linen",
+      "type": "registry:item",
+      "title": "DUWOP theme: Linen",
+      "description": "Scandi neutrals: oat, clay and sage. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/themes/linen/linen.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/linen.ts"
+        },
+        {
+          "path": "_engine/registry/themes/linen/linen.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/linen.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-liquid",
+      "type": "registry:item",
+      "title": "DUWOP theme: Liquid",
+      "description": "Soft colour washes under clear glass, light or dark. Installs effect-glass too. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "registryDependencies": [
+        "@duwop/effect-glass"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/themes/liquid/liquid.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/liquid.ts"
+        },
+        {
+          "path": "_engine/registry/themes/liquid/liquid.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/themes/liquid.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-underglow",
+      "type": "registry:item",
+      "title": "DUWOP effect: Underglow",
+      "description": "Cards lift and glow in the theme's colour when you point at them. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/underglow/underglow.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/underglow.ts"
+        },
+        {
+          "path": "_engine/registry/effects/underglow/underglow.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/underglow.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-ambient",
+      "type": "registry:item",
+      "title": "DUWOP effect: Ambient glow",
+      "description": "A soft wash of the theme's colours behind the page. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/ambient/ambient.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/ambient.ts"
+        },
+        {
+          "path": "_engine/registry/effects/ambient/ambient.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/ambient.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-motion",
+      "type": "registry:item",
+      "title": "DUWOP effect: Drifting glow",
+      "description": "Moves the ambient glow and the horizon grid. Needs one of them on. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "registryDependencies": [
+        "@duwop/effect-ambient"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/effects/motion/motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/motion.ts"
+        },
+        {
+          "path": "_engine/registry/effects/motion/motion.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-shine",
+      "type": "registry:item",
+      "title": "DUWOP effect: Shine",
+      "description": "A sweep of light across a card on hover. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/shine/shine.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/shine.ts"
+        },
+        {
+          "path": "_engine/registry/effects/shine/shine.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/shine.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-horizon",
+      "type": "registry:item",
+      "title": "DUWOP effect: Horizon",
+      "description": "An 80s neon grid running to the horizon. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "registryDependencies": [
+        "@duwop/effect-ambient"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/effects/horizon/horizon.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/horizon.ts"
+        },
+        {
+          "path": "_engine/registry/effects/horizon/horizon.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/horizon.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-neon",
+      "type": "registry:item",
+      "title": "DUWOP effect: Neon",
+      "description": "Headings glow like neon tubes, with the odd flicker. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/neon/neon.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/neon.ts"
+        },
+        {
+          "path": "_engine/registry/effects/neon/neon.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/neon.css"
+        }
+      ]
+    },
+    {
+      "name": "effect-popcorn",
+      "type": "registry:item",
+      "title": "DUWOP effect: Popcorn rain",
+      "description": "Popcorn drifting down behind the page. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/popcorn/popcorn.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/popcorn.ts"
+        },
+        {
+          "path": "_engine/registry/effects/popcorn/popcorn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "effect-glass",
+      "type": "registry:item",
+      "title": "DUWOP effect: Liquid glass",
+      "description": "Header, nav, buttons, menus and dialogs turn to glass; cards get frost. Edge refraction in desktop Chromium, frost elsewhere, solid when the device asks for less transparency. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+      "files": [
+        {
+          "path": "_engine/registry/effects/glass/glass.ts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/glass.ts"
+        },
+        {
+          "path": "_engine/registry/effects/glass/glass.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/effects/glass.css"
+        }
+      ]
     },
     {
       "name": "appearance",
       "type": "registry:component",
       "title": "DUWOP Appearance picker",
-      "description": "Settings panel for theme, AMOLED, font and effects. Shows only the themes the app allows.",
+      "description": "Needs @duwop/theme. Settings panel for theme, AMOLED, font and effects, with the palette dice. Opens closed as one summary line with Edit. Shows only the themes the app allows and the effects it has installed. Light / dark lives in the header switch (<ModeToggle />), not here.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "card",
-        "switch",
-        "@duwop/theme"
+        "switch"
       ],
       "files": [
         {
-          "path": "_engine/registry/appearance/appearance.tsx",
+          "path": "_engine/registry/parts/appearance/appearance.tsx",
           "type": "registry:component"
         }
       ]
@@ -78,17 +529,11 @@
     },
     {
       "name": "popcorn",
-      "type": "registry:component",
+      "type": "registry:item",
       "title": "DUWOP popcorn rain",
-      "description": "Opt-in effect: popcorn drifting down behind the page. Add <PopcornRain /> to the layout and a 'popcorn' entry to extraEffects in duwop-config.",
+      "description": "Old name for @duwop/effect-popcorn (popcorn drifting down behind the page). Kept so existing installs update; new apps add @duwop/effect-popcorn.",
       "registryDependencies": [
-        "@duwop/theme"
-      ],
-      "files": [
-        {
-          "path": "_engine/registry/popcorn/popcorn.tsx",
-          "type": "registry:component"
-        }
+        "@duwop/effect-popcorn"
       ]
     },
     {
@@ -96,16 +541,13 @@
       "type": "registry:item",
       "title": "Glamours of the Gods",
       "description": "Add-on theme pack for websites: Olympus, Apollo, Athena, Poseidon, Hades and Ra, each with a light and a dark look, gilded Cinzel titles. Add extraThemes: gods in duwop-config.",
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
       "files": [
         {
-          "path": "_engine/registry/gods/gods.css",
+          "path": "_engine/registry/packs/gods/gods.css",
           "type": "registry:lib"
         },
         {
-          "path": "_engine/registry/gods/gods.ts",
+          "path": "_engine/registry/packs/gods/gods.ts",
           "type": "registry:lib"
         }
       ],
@@ -117,17 +559,14 @@
       "name": "command-center",
       "type": "registry:item",
       "title": "Command Center",
-      "description": "Command Center themes: Redline, Night Drive, Event Horizon and Event Horizon Prime. Dark-only; AMOLED supported.",
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
+      "description": "Add-on theme pack: Redline (true black, red glow), Night Drive (blue on night indigo) and Event Horizon (near-black, steel blue). Dark-only. Add extraThemes: commandCenter in duwop-config.",
       "files": [
         {
-          "path": "_engine/registry/command-center/command-center.css",
+          "path": "_engine/registry/packs/command-center/command-center.css",
           "type": "registry:lib"
         },
         {
-          "path": "_engine/registry/command-center/command-center.ts",
+          "path": "_engine/registry/packs/command-center/command-center.ts",
           "type": "registry:lib"
         }
       ],
@@ -136,85 +575,16 @@
       }
     },
     {
-      "name": "aphrodite",
-      "type": "registry:item",
-      "title": "Aphrodite",
-      "description": "Two dark-only themes: Aphrodite Blue and Aphrodite Charcoal. Pearl serif titles, champagne details, neutral surfaces. Import aphrodite and append it to extraThemes in duwop-config; the existing Appearance picker switches and remembers both.",
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
-      "files": [
-        {
-          "path": "_engine/registry/aphrodite/aphrodite.css",
-          "type": "registry:lib"
-        },
-        {
-          "path": "_engine/registry/aphrodite/aphrodite.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "css": {
-        "@import \"@/lib/aphrodite.css\"": {}
-      }
-    },
-    {
-      "name": "sisyphus",
-      "type": "registry:item",
-      "title": "Sisyphus",
-      "description": "P9's look, dark only: full black and starlight blue on Solid Glass tokens. Import sisyphus and append it to extraThemes in duwop-config.",
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
-      "files": [
-        {
-          "path": "_engine/registry/sisyphus/sisyphus.css",
-          "type": "registry:lib"
-        },
-        {
-          "path": "_engine/registry/sisyphus/sisyphus.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "css": {
-        "@import \"@/lib/sisyphus.css\"": {}
-      }
-    },
-    {
-      "name": "event-horizon-azure",
-      "type": "registry:item",
-      "title": "Event Horizon Azure",
-      "description": "Dark only: near-black navy, violet structure, azure behaviour, amber literals. Made for P9. Import eventHorizonAzure and append it to extraThemes in duwop-config.",
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
-      "files": [
-        {
-          "path": "_engine/registry/event-horizon-azure/event-horizon-azure.css",
-          "type": "registry:lib"
-        },
-        {
-          "path": "_engine/registry/event-horizon-azure/event-horizon-azure.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "css": {
-        "@import \"@/lib/event-horizon-azure.css\"": {}
-      }
-    },
-    {
       "name": "mode",
       "type": "registry:component",
       "title": "DUWOP mode switch",
-      "description": "Light / dark / system switch for sites that fix their own look (no theme picker). System follows the device live.",
+      "description": "The Sun / Moon (light / dark) switch on its own. Needs @duwop/theme (it already comes with it); this item is for apps that installed the theme before it did. Put <ModeToggle /> at the right of every page's header.",
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [
-        "@duwop/theme"
-      ],
       "files": [
         {
-          "path": "_engine/registry/mode/mode-toggle.tsx",
+          "path": "_engine/registry/core/mode-toggle.tsx",
           "type": "registry:component"
         }
       ]
@@ -223,7 +593,7 @@
       "name": "anymouse",
       "type": "registry:component",
       "title": "Anymouse",
-      "description": "Anonymous idea / bug / gripe box. <Anymouse /> opens a dialog and POSTs to /api/anymouse; sendAnymouse() in lib/anymouse-server.ts posts it to the app's Discord thread (ANYMOUSE_DISCORD_WEBHOOK + ANYMOUSE_THREAD_ID).",
+      "description": "Anonymous idea / bug / gripe box. Put <Anymouse inHeader /> in the app header (every page); <Anymouse /> is the full button. It opens a dialog and POSTs to /api/anymouse; sendAnymouse() in lib/anymouse-server.ts posts it to the app's Discord thread (ANYMOUSE_DISCORD_WEBHOOK + ANYMOUSE_THREAD_ID).",
       "dependencies": [
         "lucide-react"
       ],
@@ -234,12 +604,70 @@
       ],
       "files": [
         {
-          "path": "_engine/registry/anymouse/anymouse.tsx",
+          "path": "_engine/registry/parts/anymouse/anymouse.tsx",
           "type": "registry:component"
         },
         {
-          "path": "_engine/registry/anymouse/anymouse-server.ts",
+          "path": "_engine/registry/parts/anymouse/anymouse-server.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bento",
+      "type": "registry:component",
+      "title": "DUWOP bento board",
+      "description": "A drag-and-resize tile board (gridstack.js, MIT). <Bento board=\"home\" tiles={[{ id, title, w, h, children }]} />: tiles packed biggest first on a 12-column board of square cells; Edit layout drags a tile by any part, resizes from any edge, or moves it with the arrow keys; the layout is kept per board in local storage; Reset layout puts it back; phones get one column. The layout code is plain JS (lib/duwop/bento/), so non-React pages can use it too.",
+      "dependencies": [
+        "gridstack@^14.1.1"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/parts/bento/bento.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "_engine/registry/parts/bento/layout.mjs",
+          "type": "registry:lib",
+          "target": "@lib/duwop/bento/layout.mjs"
+        },
+        {
+          "path": "_engine/registry/parts/bento/layout.d.mts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/bento/layout.d.mts"
+        },
+        {
+          "path": "_engine/registry/parts/bento/guides.mjs",
+          "type": "registry:lib",
+          "target": "@lib/duwop/bento/guides.mjs"
+        },
+        {
+          "path": "_engine/registry/parts/bento/guides.d.mts",
+          "type": "registry:lib",
+          "target": "@lib/duwop/bento/guides.d.mts"
+        },
+        {
+          "path": "_engine/registry/parts/bento/bento.css",
+          "type": "registry:lib",
+          "target": "@lib/duwop/bento/bento.css"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:component",
+      "title": "DUWOP app shell",
+      "description": "The one app shell every DUWOP app with pages runs, unedited: header (brand, pages, the app's tools, then Anymouse, Sun / Moon, account menu with Settings, Admin by permission and Log out last), an optional sidebar, and on phones a bottom tab bar (4 tabs + More). Set it only through its props: <AppShell brand nav isActive linkAs navigate user canAdmin onSignOut onLookChange tools variant>. Needs @duwop/theme and @duwop/anymouse, and the app's own dropdown-menu (Radix or Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "_engine/registry/parts/app-shell/app-shell.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -250,37 +678,14 @@
       "description": "Starter PRODUCT.md and DESIGN.md for Impeccable, pointing at DUWOP tokens.",
       "files": [
         {
-          "path": "_engine/registry/design-docs/PRODUCT.md",
+          "path": "_engine/registry/tools/design-docs/PRODUCT.md",
           "type": "registry:file",
           "target": "~/PRODUCT.md"
         },
         {
-          "path": "_engine/registry/design-docs/DESIGN.md",
+          "path": "_engine/registry/tools/design-docs/DESIGN.md",
           "type": "registry:file",
           "target": "~/DESIGN.md"
-        }
-      ]
-    },
-    {
-      "name": "eh-editor",
-      "type": "registry:item",
-      "title": "EH Editor",
-      "description": "Dev tool: a visual editor that sits in front of your running app. Move, reword, restyle and comment on the real UI, save it as a handoff, and chat with Claude to change the code. Installs tools/eh-editor/ and a Claude Code /editor skill. Run: node tools/eh-editor/server.mjs --proxy http://127.0.0.1:5173 --app . --port 4180 --claude",
-      "files": [
-        {
-          "path": "_engine/registry/eh-editor/server.mjs",
-          "type": "registry:file",
-          "target": "~/tools/eh-editor/server.mjs"
-        },
-        {
-          "path": "_engine/registry/eh-editor/overlay/eh.js",
-          "type": "registry:file",
-          "target": "~/tools/eh-editor/overlay/eh.js"
-        },
-        {
-          "path": "_engine/registry/eh-editor/SKILL.md",
-          "type": "registry:file",
-          "target": "~/.claude/skills/editor/SKILL.md"
         }
       ]
     }

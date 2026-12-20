@@ -1,0 +1,49 @@
+/* Horizon (@duwop/effect-horizon): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
+
+[data-fx~="horizon"] .fx-ambient {
+  display: block;
+}
+
+/* Horizon: an 80s neon grid running to the horizon along the bottom of the page. Scrolls with Drifting.
+   Markup: <div class="fx-ambient"><div class="fx-horizon"></div></div>. The child holds the tilt and the fade and
+   never changes; only its ::before (the grid) slides, by transform, so the browser moves an already-drawn layer
+   instead of repainting a page-wide glowing grid every frame (the old background-position + drop-shadow version
+   made whole pages feel sluggish, 2026-10-10). The glow is drawn into the lines rather than added by a filter. */
+.fx-horizon {
+  display: none;
+}
+[data-fx~="horizon"] .fx-horizon {
+  display: block;
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 50%;
+  overflow: hidden;
+  transform: perspective(320px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, black 15%, transparent 90%);
+  opacity: 0.7;
+}
+[data-fx~="horizon"] .fx-horizon::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 0;
+  --line: color-mix(in oklch, var(--glow2) 85%, transparent);
+  --halo: color-mix(in oklch, var(--glow2) 25%, transparent);
+  background:
+    repeating-linear-gradient(to right, var(--halo) 0 1.5px, var(--line) 1.5px 3.5px, var(--halo) 3.5px 5px, transparent 5px 64px),
+    repeating-linear-gradient(to bottom, var(--halo) 0 1.5px, var(--line) 1.5px 3.5px, var(--halo) 3.5px 5px, transparent 5px 64px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx~="horizon"][data-fx~="motion"] .fx-horizon::before {
+    will-change: transform;
+    animation: fx-road 1.6s linear infinite;
+  }
+}
+@keyframes fx-road {
+  to {
+    transform: translateY(64px);
+  }
+}

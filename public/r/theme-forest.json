@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-forest",
+  "title": "DUWOP theme: Forest",
+  "description": "Deep green and emerald. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/forest/forest.ts",
+      "content": "// Forest (@duwop/theme-forest): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./forest.css\";\n\nexport const theme: Theme = {\n  id: \"forest\",\n  name: \"Forest\",\n  note: \"Deep green and emerald.\",\n  dark: true,\n  order: 3,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/forest.ts"
+    },
+    {
+      "path": "_engine/registry/themes/forest/forest.css",
+      "content": "/* Forest (@duwop/theme-forest): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n.dark[data-theme=\"forest\"] {\n  --nh: 165;\n  --nc: 0.022;\n  --primary: oklch(0.76 0.15 155);\n  --glow2: oklch(0.7 0.12 120);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/forest.css"
+    }
+  ],
+  "type": "registry:item"
+}

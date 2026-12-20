@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-mono",
+  "title": "DUWOP theme: Mono",
+  "description": "Black and white, no colour. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/mono/mono.ts",
+      "content": "// Mono (@duwop/theme-mono): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./mono.css\";\n\nexport const theme: Theme = {\n  id: \"mono\",\n  name: \"Mono\",\n  note: \"Black and white, no colour.\",\n  dark: true,\n  order: 7,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/mono.ts"
+    },
+    {
+      "path": "_engine/registry/themes/mono/mono.css",
+      "content": "/* Mono (@duwop/theme-mono): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n.dark[data-theme=\"mono\"] {\n  --nh: 0;\n  --nc: 0;\n  --primary: oklch(0.93 0 0);\n  --glow2: oklch(0.6 0 0);\n}\n\n/* Mono: stark white titles, no gradient. */\n.dark[data-theme=\"mono\"] .fx-title {\n  color: var(--foreground);\n  letter-spacing: 0.02em;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/mono.css"
+    }
+  ],
+  "type": "registry:item"
+}

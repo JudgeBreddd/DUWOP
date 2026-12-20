@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-midnight",
+  "title": "DUWOP theme: Midnight",
+  "description": "Electric blue, after dark. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/midnight/midnight.ts",
+      "content": "// Midnight (@duwop/theme-midnight): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./midnight.css\";\n\nexport const theme: Theme = {\n  id: \"midnight\",\n  name: \"Midnight\",\n  note: \"Electric blue, after dark.\",\n  dark: true,\n  order: 1,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/midnight.ts"
+    },
+    {
+      "path": "_engine/registry/themes/midnight/midnight.css",
+      "content": "/* Midnight (@duwop/theme-midnight): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n.dark[data-theme=\"midnight\"] {\n  --nh: 262;\n  --nc: 0.032;\n  --primary: oklch(0.72 0.17 252);\n  --glow2: oklch(0.62 0.18 290);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/midnight.css"
+    }
+  ],
+  "type": "registry:item"
+}

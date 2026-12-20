@@ -1,0 +1,9 @@
+/* Midnight (@duwop/theme-midnight): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core
+   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */
+
+.dark[data-theme="midnight"] {
+  --nh: 262;
+  --nc: 0.032;
+  --primary: oklch(0.72 0.17 252);
+  --glow2: oklch(0.62 0.18 290);
+}

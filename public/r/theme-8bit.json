@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-8bit",
+  "title": "DUWOP theme: 8-bit",
+  "description": "Pixel frames, arcade titles, cartridge colours. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/8bit/8bit.ts",
+      "content": "// 8-bit (@duwop/theme-8bit): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./8bit.css\";\n\nexport const theme: Theme = {\n  id: \"8bit\",\n  name: \"8-bit\",\n  note: \"Pixel frames, arcade titles, cartridge colours.\",\n  dark: true,\n  font: \"pixelify\",\n  effects: [\"underglow\"],\n  display: \"Press Start 2P\",\n  order: 10,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/8bit.ts"
+    },
+    {
+      "path": "_engine/registry/themes/8bit/8bit.css",
+      "content": "/* 8-bit (@duwop/theme-8bit): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* 8-bit: console-cartridge colours, square corners. Pairs with the Pixelify font; its look is under Personalities. */\n.dark[data-theme=\"8bit\"] {\n  --nh: 265;\n  --nc: 0.05;\n  --primary: oklch(0.86 0.17 95);\n  --glow2: oklch(0.7 0.19 145);\n  --border: oklch(1 0 0 / 22%);\n  --input: oklch(1 0 0 / 30%);\n  --radius: 0px;\n}\n\n/* A display font has its own proportions: the body font's size equaliser (--app-font-adjust) would shrink it. */\n[data-theme=\"8bit\"] .fx-title {\n  font-size-adjust: none;\n}\n\n/* 8-bit: an arcade title font with a hard pixel shadow; notched pixel frames and drop shadows on cards, buttons,\n   inputs, badges and image tiles; their images drawn with hard pixels; segmented bars; a faint dither on the page. */\n.dark[data-theme=\"8bit\"] .fx-title {\n  font-size: 1.25rem;\n  line-height: 1.6;\n  background: none;\n  color: var(--primary);\n  text-shadow: 2px 2px 0 color-mix(in oklch, var(--glow2) 30%, black);\n}\n[data-theme=\"8bit\"] {\n  --px: 3px;\n  --frame: color-mix(in oklch, var(--foreground) 70%, transparent);\n}\n.dark[data-theme=\"8bit\"]\n  :is([data-slot=\"card\"], [data-slot=\"button\"], [data-slot=\"input\"], [data-slot=\"badge\"], [data-slot=\"tabs-list\"], .fx-lift > *) {\n  border-color: transparent;\n  border-radius: 0;\n  box-shadow:\n    0 calc(-1 * var(--px)) 0 0 var(--frame),\n    0 var(--px) 0 0 var(--frame),\n    calc(-1 * var(--px)) 0 0 0 var(--frame),\n    var(--px) 0 0 0 var(--frame),\n    calc(2 * var(--px)) calc(2 * var(--px)) 0 var(--px) oklch(0 0 0 / 60%);\n}\n[data-theme=\"8bit\"] [data-slot=\"button\"][data-variant=\"default\"] {\n  --frame: color-mix(in oklch, var(--primary) 55%, black);\n}\n[data-theme=\"8bit\"] [data-slot=\"button\"] {\n  text-transform: uppercase;\n}\n[data-theme=\"8bit\"] [data-slot=\"button\"]:active {\n  translate: var(--px) var(--px);\n  box-shadow:\n    0 calc(-1 * var(--px)) 0 0 var(--frame),\n    0 var(--px) 0 0 var(--frame),\n    calc(-1 * var(--px)) 0 0 0 var(--frame),\n    var(--px) 0 0 0 var(--frame);\n}\n[data-theme=\"8bit\"] .fx-lift img {\n  image-rendering: pixelated;\n}\n[data-theme=\"8bit\"] :is([data-slot=\"progress-indicator\"], .fx-meter > *) {\n  background: repeating-linear-gradient(90deg, var(--primary) 0 6px, transparent 6px 8px);\n}\n.dark[data-theme=\"8bit\"] body {\n  background-image: repeating-conic-gradient(oklch(1 0 0 / 3.5%) 0 25%, transparent 0 50%);\n  background-size: 4px 4px;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/8bit.css"
+    }
+  ],
+  "type": "registry:item"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-liquid",
+  "title": "DUWOP theme: Liquid",
+  "description": "Soft colour washes under clear glass, light or dark. Installs effect-glass too. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "registryDependencies": [
+    "@duwop/effect-glass"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/themes/liquid/liquid.ts",
+      "content": "// Liquid (@duwop/theme-liquid): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out. Installing it also\n// installs effect-glass (registry dependency): Liquid is the colourful backdrop the glass needs to bend.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./liquid.css\";\n\nexport const theme: Theme = {\n  id: \"liquid\",\n  name: \"Liquid\",\n  note: \"Soft colour washes under clear glass, light or dark.\",\n  dark: \"both\",\n  font: \"system\",\n  effects: [\"glass\"],\n  order: 15,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/liquid.ts"
+    },
+    {
+      "path": "_engine/registry/themes/liquid/liquid.css",
+      "content": "/* Liquid (@duwop/theme-liquid): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* Liquid: cool blue accent, rounder corners, and a still backdrop of soft colour washes for the glass\n   (effect-glass) to bend. Light and dark. Nothing moves. */\n[data-theme=\"liquid\"]:not(.dark) {\n  --nh: 255;\n  --nc: 0.012;\n  --primary: oklch(0.5 0.2 262);\n  --glow2: oklch(0.62 0.2 330);\n  --radius: 1.1rem;\n}\n.dark[data-theme=\"liquid\"] {\n  --nh: 268;\n  --nc: 0.03;\n  --primary: oklch(0.76 0.13 238);\n  --glow2: oklch(0.68 0.19 320);\n  --radius: 1.1rem;\n}\n\n/* The glass is clearer on this theme: the backdrop is the point. */\n[data-theme=\"liquid\"]:not(.dark)[data-fx~=\"glass\"] {\n  --glass-tint: color-mix(in oklch, var(--background) 70%, transparent);\n  --glass-frost: color-mix(in oklch, var(--card) 66%, transparent);\n  --glass-sat: 190%;\n}\n.dark[data-theme=\"liquid\"][data-fx~=\"glass\"] {\n  --glass-tint: color-mix(in oklch, var(--background) 68%, transparent);\n  --glass-frost: color-mix(in oklch, var(--card) 62%, transparent);\n  --glass-sat: 180%;\n}\n\n/* The backdrop: a fixed layer behind the page (html::before, so the picker's theme previews, which carry\n   data-theme too, don't get one). The body goes see-through so the layer shows. */\n:root[data-theme=\"liquid\"]:not(.dark),\n:root.dark[data-theme=\"liquid\"] {\n  background-color: var(--background);\n}\n:root[data-theme=\"liquid\"]:not(.dark) body,\n:root.dark[data-theme=\"liquid\"] body {\n  background: transparent;\n}\n:root[data-theme=\"liquid\"]::before {\n  content: \"\";\n  position: fixed;\n  inset: 0;\n  z-index: -1;\n  pointer-events: none;\n}\n:root[data-theme=\"liquid\"]:not(.dark)::before {\n  background:\n    radial-gradient(42% 48% at 12% 18%, oklch(0.82 0.13 300 / 0.85), transparent 70%),\n    radial-gradient(40% 46% at 88% 12%, oklch(0.86 0.11 205 / 0.85), transparent 70%),\n    radial-gradient(46% 50% at 78% 82%, oklch(0.85 0.12 25 / 0.75), transparent 70%),\n    radial-gradient(40% 46% at 18% 88%, oklch(0.88 0.12 150 / 0.7), transparent 70%),\n    linear-gradient(160deg, oklch(0.97 0.012 255), oklch(0.95 0.02 290));\n}\n.dark[data-theme=\"liquid\"]::before {\n  background:\n    radial-gradient(42% 48% at 12% 18%, oklch(0.42 0.2 300 / 0.8), transparent 70%),\n    radial-gradient(40% 46% at 88% 12%, oklch(0.45 0.12 210 / 0.8), transparent 70%),\n    radial-gradient(46% 50% at 78% 82%, oklch(0.42 0.18 350 / 0.7), transparent 70%),\n    radial-gradient(40% 46% at 18% 88%, oklch(0.4 0.11 165 / 0.65), transparent 70%),\n    linear-gradient(160deg, oklch(0.17 0.03 268), oklch(0.14 0.04 290));\n}\n[data-theme=\"liquid\"] .fx-title {\n  font-weight: 700;\n  letter-spacing: -0.02em;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/liquid.css"
+    }
+  ],
+  "type": "registry:item"
+}

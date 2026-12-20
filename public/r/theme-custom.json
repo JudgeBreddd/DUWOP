@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-custom",
+  "title": "DUWOP theme: Roll the dice",
+  "description": "A random palette. Roll again for another. Add-on theme: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/themes/custom/custom.ts",
+      "content": "// Roll the dice (@duwop/theme-custom): an add-on theme. Installed in lib/duwop/themes/, lib/theme.ts finds it by\n// itself and the picker shows it; delete this file (and its CSS) to take the theme out.\n\nimport type { Theme } from \"@/lib/theme\";\nimport \"./custom.css\";\n\nexport const theme: Theme = {\n  id: \"custom\",\n  name: \"Roll the dice\",\n  note: \"A random palette. Roll again for another.\",\n  dark: true,\n  order: 12,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/custom.ts"
+    },
+    {
+      "path": "_engine/registry/themes/custom/custom.css",
+      "content": "/* Roll the dice (@duwop/theme-custom): an add-on theme for @duwop/theme. Installs to lib/duwop/themes/; the core\n   finds it there by itself (lib/theme.ts), no config edit. Selectors stay two-part so they beat the app's own tokens. */\n\n/* Custom: the random palette roller (lib/theme.ts rollPalette) sets --nh, --nc, --primary and --glow2\n   inline on <html>, which outranks these. These are only the look before the first roll. */\n.dark[data-theme=\"custom\"] {\n  --nh: 200;\n  --nc: 0.03;\n  --primary: oklch(0.78 0.16 20);\n  --glow2: oklch(0.68 0.18 80);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/themes/custom.css"
+    }
+  ],
+  "type": "registry:item"
+}

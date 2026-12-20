@@ -1,0 +1,81 @@
+/* DUWOP bento (@duwop/bento): the board's look. Every colour is a theme token, so it follows the app's theme and mode.
+   Import once next to gridstack's own CSS (components/bento.tsx does both). */
+.bento {
+  --bento-r: calc(var(--radius, 0.75rem) + 6px);
+  --bento-line: color-mix(in oklch, var(--border) 85%, transparent);
+  position: relative;
+}
+.bento-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-height: 40px; padding: 0 5px 10px; }
+.bento-bar-note { margin-right: auto; color: var(--muted-foreground); font-size: 0.875rem; }
+.bento-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A tile: the theme's card, lit from the top edge. */
+.bento .grid-stack-item > .grid-stack-item-content {
+  display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; overflow: auto;
+  border: 1px solid var(--bento-line); border-radius: var(--bento-r);
+  background: var(--card); color: var(--card-foreground);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 7%, transparent), 0 12px 28px -18px rgb(0 0 0 / 0.45);
+}
+.bento-title { margin: 0; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); }
+.bento-body { flex: 1; min-height: 0; }
+
+/* Edit layout = arrange mode: the whole tile is the drag handle, so nothing inside it can be clicked or selected. */
+.bento-editing .grid-stack-item > .grid-stack-item-content {
+  cursor: grab; user-select: none; -webkit-user-select: none;
+  border-color: color-mix(in oklch, var(--foreground) 18%, var(--border));
+}
+.bento-editing .bento-body { pointer-events: none; }
+.bento-editing .grid-stack-item:focus-visible { outline: none; }
+.bento-editing .grid-stack-item:focus-visible > .grid-stack-item-content { outline: 2px solid var(--ring); outline-offset: 2px; }
+.bento .ui-draggable-dragging > .grid-stack-item-content { cursor: grabbing; }
+
+/* A dot at every cell corner: the grid the tiles snap to. */
+.bento-grid.bento-editing {
+  background-image: radial-gradient(circle, color-mix(in oklch, var(--muted-foreground) 45%, transparent) 1.2px, transparent 1.7px);
+  background-size: var(--bento-cw, 8.333%) var(--bento-ch, 64px);
+  background-position: calc(var(--bento-cw, 0px) / -2) calc(var(--bento-ch, 0px) / -2);
+}
+.bento-moving .grid-stack-item:not(.ui-draggable-dragging, .ui-resizable-resizing, .grid-stack-placeholder) > .grid-stack-item-content { opacity: 0.72; }
+.bento .ui-draggable-dragging > .grid-stack-item-content,
+.bento .ui-resizable-resizing > .grid-stack-item-content {
+  opacity: 1; box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 9%, transparent), 0 28px 50px -20px rgb(0 0 0 / 0.6);
+  border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+}
+.bento .grid-stack-placeholder > .placeholder-content {
+  border: 2px dotted color-mix(in oklch, var(--primary) 70%, transparent); border-radius: var(--bento-r);
+  background: color-mix(in oklch, var(--primary) 7%, transparent);
+}
+
+/* Snap guides (guides.mjs): dotted lines along the moving tile's edges, accent where they meet another tile's edge. */
+.bento-guides { position: absolute; inset: 0; z-index: 10001; pointer-events: none; }
+.bento-guide { position: absolute; --c: color-mix(in oklch, var(--muted-foreground) 60%, transparent); --d: 1.1px; }
+.bento-guide.is-match { --c: var(--primary); --d: 1.5px; }
+.bento-guide-v { top: 0; bottom: 0; width: 4px; margin-left: -2px; background: radial-gradient(circle, var(--c) var(--d), transparent calc(var(--d) + 0.5px)) 0 0 / 4px 8px repeat-y; }
+.bento-guide-h { left: 0; right: 0; height: 4px; margin-top: -2px; background: radial-gradient(circle, var(--c) var(--d), transparent calc(var(--d) + 0.5px)) 0 0 / 8px 4px repeat-x; }
+.bento-size {
+  position: absolute; transform: translate(calc(-100% - 14px), calc(-100% - 14px)); padding: 4px 10px; border-radius: 999px;
+  background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 650;
+  font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+
+/* Resize: a grip on every corner and a short bar mid-edge, shown on hover in Edit layout. */
+.bento .grid-stack-item > .ui-resizable-handle { background: none; transform: none; }
+.bento .grid-stack-item > :is(.ui-resizable-ne, .ui-resizable-nw, .ui-resizable-se, .ui-resizable-sw) { width: 24px; height: 24px; }
+.bento .grid-stack-item > .ui-resizable-handle::after {
+  content: ""; position: absolute; border-radius: 4px; background: color-mix(in oklch, var(--primary) 75%, transparent);
+  opacity: 0; transition: opacity 150ms ease-out;
+}
+.bento .grid-stack-item:hover > .ui-resizable-handle::after, .bento .ui-resizable-resizing > .ui-resizable-handle::after { opacity: 1; }
+.bento .grid-stack-item > :is(.ui-resizable-e, .ui-resizable-w)::after { top: 50%; width: 4px; height: 28px; margin-top: -14px; left: 3px; }
+.bento .grid-stack-item > :is(.ui-resizable-n, .ui-resizable-s)::after { left: 50%; height: 4px; width: 28px; margin-left: -14px; top: 3px; }
+.bento .grid-stack-item > :is(.ui-resizable-ne, .ui-resizable-nw, .ui-resizable-se, .ui-resizable-sw)::after {
+  inset: 5px; background: none; border: 0 solid color-mix(in oklch, var(--primary) 80%, transparent); border-radius: 0;
+}
+.bento .grid-stack-item > .ui-resizable-se::after { border-width: 0 3px 3px 0; border-bottom-right-radius: 9px; }
+.bento .grid-stack-item > .ui-resizable-sw::after { border-width: 0 0 3px 3px; border-bottom-left-radius: 9px; }
+.bento .grid-stack-item > .ui-resizable-ne::after { border-width: 3px 3px 0 0; border-top-right-radius: 9px; }
+.bento .grid-stack-item > .ui-resizable-nw::after { border-width: 3px 0 0 3px; border-top-left-radius: 9px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bento .grid-stack-item > .ui-resizable-handle::after { transition: none; }
+}

@@ -1,0 +1,29 @@
+/* Ambient glow (@duwop/effect-ambient): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
+   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
+/* Markup: an empty <div class="fx-ambient"> near the top of <body>. It is also the backdrop Horizon and
+   Drifting use, so those two depend on this item. */
+
+/* The backdrop. ::before is the Ambient wash; the Horizon grid is the .fx-horizon child. */
+.fx-ambient {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+[data-fx~="ambient"] .fx-ambient {
+  display: block;
+}
+
+/* Ambient glow: a soft wash of the theme's two colours. */
+[data-fx~="ambient"] .fx-ambient::before {
+  content: "";
+  position: absolute;
+  /* Screen-sized, not oversized: about half the area to blend on every scroll frame (2026-10-10). The glows
+     fade to nothing well inside the edges, so the drift never shows a border. */
+  inset: 0;
+  background:
+    radial-gradient(53% 45% at 5% -3%, color-mix(in oklch, var(--glow) 16%, transparent), transparent 70%),
+    radial-gradient(48% 42% at 95% 103%, color-mix(in oklch, var(--glow2) 13%, transparent), transparent 70%);
+}

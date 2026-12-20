@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "effect-shine",
+  "title": "DUWOP effect: Shine",
+  "description": "A sweep of light across a card on hover. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "files": [
+    {
+      "path": "_engine/registry/effects/shine/shine.ts",
+      "content": "// Shine (@duwop/effect-shine): an add-on effect, on when its word is in data-fx. Installed in\n// lib/duwop/effects/, lib/theme.ts finds it by itself and the picker shows it; delete this file (and its CSS)\n// to take it out.\n\nimport type { Effect } from \"@/lib/theme\";\nimport \"./shine.css\";\n\nexport const effect: Effect = {\n  id: \"shine\",\n  name: \"Shine\",\n  note: \"A sweep of light across a card on hover.\",\n  order: 4,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/shine.ts"
+    },
+    {
+      "path": "_engine/registry/effects/shine/shine.css",
+      "content": "/* Shine (@duwop/effect-shine): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.\n   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */\n\n/* Shine: a sweep of light across a card on hover. */\n[data-fx~=\"shine\"] .fx-lift {\n  position: relative;\n  overflow: hidden;\n}\n[data-fx~=\"shine\"] .fx-lift::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%);\n  translate: -130% 0;\n}\n[data-fx~=\"shine\"] :is(.fx-lift:hover, .group:hover .fx-lift)::after {\n  translate: 130% 0;\n  transition: translate 0.8s ease;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/shine.css"
+    }
+  ],
+  "type": "registry:item"
+}

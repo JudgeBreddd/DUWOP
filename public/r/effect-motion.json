@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "effect-motion",
+  "title": "DUWOP effect: Drifting glow",
+  "description": "Moves the ambient glow and the horizon grid. Needs one of them on. Add-on effect: install it and the picker shows it, no config edit. Needs @duwop/theme; doesn't pull it in again, so duwop-config.ts is never touched.",
+  "registryDependencies": [
+    "@duwop/effect-ambient"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/effects/motion/motion.ts",
+      "content": "// Drifting glow (@duwop/effect-motion): an add-on effect, on when its word is in data-fx. Installed in\n// lib/duwop/effects/, lib/theme.ts finds it by itself and the picker shows it; delete this file (and its CSS)\n// to take it out.\n\nimport type { Effect } from \"@/lib/theme\";\nimport \"./motion.css\";\n\nexport const effect: Effect = {\n  id: \"motion\",\n  name: \"Drifting glow\",\n  note: \"Moves the ambient glow and the horizon grid. Needs one of them on.\",\n  order: 3,\n};\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/motion.ts"
+    },
+    {
+      "path": "_engine/registry/effects/motion/motion.css",
+      "content": "/* Drifting glow (@duwop/effect-motion): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.\n   Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */\n\n/* Drifting glow: the ambient wash slowly moves (only for people who haven't asked for less motion). */\n@media (prefers-reduced-motion: no-preference) {\n  [data-fx~=\"motion\"] .fx-ambient::before {\n    animation: fx-drift 45s ease-in-out infinite alternate;\n  }\n}\n@keyframes fx-drift {\n  to {\n    transform: translate(7%, -5%) rotate(10deg) scale(1.12);\n  }\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/duwop/effects/motion.css"
+    }
+  ],
+  "type": "registry:item"
+}
