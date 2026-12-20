@@ -9,10 +9,12 @@
      3. no backdrop-filter, or the device asks for less transparency: solid
    Text: foreground text on glass keeps 4.5:1 over any backdrop (phase 12 test). Accent-coloured small text does not
    in light mode, so mark the active item with a lighter pill and the accent on its icon, not on its label.
+   Not on Sisyphus (2026-12-20, Phase 4, Claude's call): Sisyphus already wears Solid Glass's material on every
+   component, and this effect's frost and fills would replace it, so every rule here skips [data-theme="sisyphus"].
    No motion, so nothing to switch off for reduced motion. A theme can retune the glass with the --glass-* tokens
    (see theme-liquid). */
 
-[data-fx~="glass"] {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) {
   --glass-tint: color-mix(in oklch, var(--background) 74%, transparent);
   /* Menus, dialogs and sheets carry reading text, so they are denser than bars. */
   --glass-panel: color-mix(in oklch, var(--popover) 88%, transparent);
@@ -30,7 +32,7 @@
   --glass-sheen: color-mix(in oklch, white 22%, transparent);
   --glass-shadow: 0 10px 30px -14px color-mix(in oklch, black 35%, transparent);
 }
-.dark[data-fx~="glass"] {
+.dark[data-fx~="glass"]:not([data-theme="sisyphus"]) {
   --glass-edge: color-mix(in oklch, white 22%, transparent);
   --glass-rim: color-mix(in oklch, white 9%, transparent);
   --glass-sheen: color-mix(in oklch, white 7%, transparent);
@@ -38,7 +40,7 @@
 }
 
 /* ---- Glass: bars, nav, menus, dialogs ---- */
-[data-fx~="glass"]
+[data-fx~="glass"]:not([data-theme="sisyphus"])
   :is(
     header:not(:where([data-slot])),
     .fx-glass,
@@ -68,7 +70,7 @@
     inset 0 0 0 1px var(--glass-rim),
     var(--glass-shadow);
 }
-[data-fx~="glass"]
+[data-fx~="glass"]:not([data-theme="sisyphus"])
   :is(
     [data-slot="dropdown-menu-content"],
     [data-slot="dropdown-menu-sub-content"],
@@ -86,11 +88,11 @@
   background-color: var(--glass-panel);
 }
 /* Text on glass keeps 4.5:1: shadcn's inactive tabs are 60% foreground, too faint over a bright backdrop. */
-[data-fx~="glass"] [data-slot="tabs-trigger"]:not([data-active]):not([data-state="active"]) {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="tabs-trigger"]:not([data-active]):not([data-state="active"]) {
   color: color-mix(in oklch, var(--foreground) 80%, transparent);
 }
 /* A header is a full-width bar: the lit edge goes along its bottom too, no float shadow. */
-[data-fx~="glass"] header:not(:where([data-slot])) {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) header:not(:where([data-slot])) {
   box-shadow:
     inset 0 -1px 0 0 var(--glass-rim),
     inset 0 1px 0 0 var(--glass-edge);
@@ -99,7 +101,7 @@
 /* ---- Buttons: filled ones become tinted glass, outline and secondary clear glass. Ghost and link stay flat.
    Keyed on shadcn's variant classes (bg-primary, bg-background, bg-secondary): a renamed variant stays flat.
    Buttons inside a glass header blur the header, not the page (a backdrop-filter parent is their backdrop). ---- */
-[data-fx~="glass"] [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary) {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary) {
   -webkit-backdrop-filter: blur(10px) saturate(var(--glass-sat));
   backdrop-filter: blur(10px) saturate(var(--glass-sat));
   background-image: linear-gradient(180deg, var(--glass-sheen), transparent 60%);
@@ -108,22 +110,22 @@
     inset 0 0 0 1px var(--glass-rim),
     0 4px 14px -8px color-mix(in oklch, black 45%, transparent);
 }
-[data-fx~="glass"] [data-slot="button"].bg-primary {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"].bg-primary {
   background-color: var(--glass-primary);
   background-image: none;
 }
-[data-fx~="glass"] [data-slot="button"].bg-primary:hover {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"].bg-primary:hover {
   background-color: var(--glass-primary-hover);
 }
-[data-fx~="glass"] [data-slot="button"]:is(.bg-background, .bg-secondary) {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"]:is(.bg-background, .bg-secondary) {
   background-color: var(--glass-tint);
   border-color: transparent;
 }
-[data-fx~="glass"] [data-slot="button"]:is(.bg-background, .bg-secondary):hover {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"]:is(.bg-background, .bg-secondary):hover {
   background-color: var(--glass-hover);
 }
 /* The glass shadows above replace shadcn's focus ring (also a box-shadow), so put a ring back. */
-[data-fx~="glass"] [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary):focus-visible {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary):focus-visible {
   border-color: var(--ring);
   box-shadow:
     0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent),
@@ -131,7 +133,7 @@
 }
 
 /* ---- Cards: plain frost, as Apple does for content ---- */
-[data-fx~="glass"] [data-slot="card"] {
+[data-fx~="glass"]:not([data-theme="sisyphus"]) [data-slot="card"] {
   background-color: var(--glass-frost);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -141,7 +143,7 @@
 /* ---- 1. Edge refraction: desktop Chromium only (glass.ts checks), small surfaces only. A lighter frost here,
    so the bend at the rim shows; never when the device asks for less transparency. ---- */
 @media not (prefers-reduced-transparency: reduce) {
-  [data-fx~="glass"][data-glass="refract"]
+  [data-fx~="glass"]:not([data-theme="sisyphus"])[data-glass="refract"]
     :is(.fx-glass, [data-slot="tabs-list"]:not(:where([data-variant="line"])), [data-slot="button"]:is(.bg-primary, .bg-background, .bg-secondary)) {
     backdrop-filter: url(#duwop-glass) blur(4px) saturate(var(--glass-sat));
   }
@@ -149,7 +151,7 @@
 
 /* ---- 3. Solid: no backdrop-filter, or the device asks for less transparency ---- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-fx~="glass"] {
+  [data-fx~="glass"]:not([data-theme="sisyphus"]) {
     --glass-tint: var(--glass-solid) !important;
     --glass-frost: var(--glass-solid) !important;
     --glass-panel: var(--popover) !important;
@@ -160,7 +162,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   /* !important so a theme's retuned glass tokens (theme-liquid) can't keep it see-through. */
-  [data-fx~="glass"] {
+  [data-fx~="glass"]:not([data-theme="sisyphus"]) {
     --glass-tint: var(--glass-solid) !important;
     --glass-frost: var(--glass-solid) !important;
     --glass-panel: var(--popover) !important;
@@ -169,7 +171,7 @@
     --glass-primary-hover: var(--primary) !important;
     --glass-sheen: transparent !important;
   }
-  [data-fx~="glass"]
+  [data-fx~="glass"]:not([data-theme="sisyphus"])
     :is(
       header:not(:where([data-slot])),
       .fx-glass,

@@ -1,12 +1,12 @@
 /* Shine (@duwop/effect-shine): an add-on effect for @duwop/theme, switched on by its word in data-fx on <html>.
    Installs to lib/duwop/effects/; the core finds it there by itself (lib/theme.ts), no config edit. */
 
-/* Shine: a sweep of light across a card on hover. */
-[data-fx~="shine"] .fx-lift {
+/* Shine: a sweep of light across a card, card-like part or filled button on hover. */
+[data-fx~="shine"] :is(.fx-lift, [data-slot="card"], [data-slot="item"], [data-slot="ask-card"], [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"])) {
   position: relative;
   overflow: hidden;
 }
-[data-fx~="shine"] .fx-lift::after {
+[data-fx~="shine"] :is(.fx-lift, [data-slot="card"], [data-slot="item"], [data-slot="ask-card"], [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]))::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -15,7 +15,12 @@
   background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%);
   translate: -130% 0;
 }
-[data-fx~="shine"] :is(.fx-lift:hover, .group:hover .fx-lift)::after {
+[data-fx~="shine"] :is(.fx-lift:hover, .group:hover .fx-lift, [data-slot="card"]:hover, [data-slot="item"]:hover, [data-slot="ask-card"]:hover, [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]):hover)::after {
   translate: 130% 0;
   transition: translate 0.8s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fx~="shine"] :is([data-slot="card"], [data-slot="item"], [data-slot="ask-card"], [data-slot="button"])::after {
+    display: none;
+  }
 }

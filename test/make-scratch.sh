@@ -20,7 +20,7 @@ const fs = require("fs"); const c = JSON.parse(fs.readFileSync("components.json"
 c.registries = { ...(c.registries || {}), "@duwop": "http://127.0.0.1:8765/r/{name}.json" };
 fs.writeFileSync("components.json", JSON.stringify(c, null, 2));
 console.log("style:", c.style, "css:", c.tailwind.css);'
-npx shadcn add -y @duwop/theme @duwop/theme-sisyphus
+npx shadcn add -y @duwop/theme @duwop/theme-sisyphus @duwop/effect-underglow @duwop/effect-shine
 css=$(node -p 'require("./components.json").tailwind.css')
 echo "== $css"; cat "$css" | head -20
 test -f src/lib/duwop/themes/sisyphus.css && test -f src/lib/duwop.css

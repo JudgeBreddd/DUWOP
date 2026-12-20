@@ -62,3 +62,66 @@ test("the preview gallery draws every component at 1440 and 390 px", async () =>
     server.close();
   }
 });
+
+// Phase 4: Underglow and Shine on the components. Each state is shot with the effects off and on (the gallery's
+// ?fx=), and Underglow must change the part's shadow. Shine's sweep is shot mid-way (animations left running).
+test("Underglow and Shine show on buttons, cards, inputs, menus and bubbles, and not when off", async () => {
+  const dist = path.resolve("scratch/app/dist-preview");
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/DUWOP/, "");
+    const file = path.join(dist, p.endsWith("/") ? `${p}index.html` : p);
+    fs.readFile(file, (err, body) => (err ? res.writeHead(404).end() : res.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream" }).end(body)));
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch();
+  const states = [
+    ["button-hover", '[data-gallery="button"] [data-slot="button"]', "hover"],
+    ["card-hover", '[data-gallery="card"] [data-slot="card"]', "hover"],
+    ["item-hover", '[data-gallery="item"] [data-slot="item"]', "hover"],
+    ["input-focus", '[data-gallery="input"] [data-slot="input"]', "focus"],
+    ["bubble-hover", '[data-gallery="bubble"] [data-slot="bubble"]', "hover"],
+    ["popover-open", '[data-gallery="popover"] button:text-is("Popover")', "click", '[data-slot="popover-content"]'],
+  ];
+  const failures = [];
+  try {
+    const shadows = {};
+    for (const fx of ["", "underglow,shine"]) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await page.goto(`http://127.0.0.1:${server.address().port}/DUWOP/?fx=${fx}`);
+      await page.waitForSelector("[data-gallery]");
+      const on = fx ? "on" : "off";
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.fx), fx.replace(",", " "));
+      for (const [name, sel, how, target] of states) {
+        const el = page.locator(sel).first();
+        await el.scrollIntoViewIfNeeded();
+        await page.mouse.move(0, 0);
+        if (how === "hover") await el.hover();
+        if (how === "focus") await el.focus();
+        if (how === "click") await el.click();
+        await page.waitForTimeout(350);
+        const shot = page.locator(target ?? sel).first();
+        await shot.waitFor();
+        const box = await shot.boundingBox();
+        shadows[`${name}-${on}`] = await shot.evaluate((e) => getComputedStyle(e).boxShadow);
+        const clip = { x: Math.max(0, box.x - 40), y: Math.max(0, box.y - 30), width: box.width + 80, height: box.height + 70 };
+        console.log(`DUWOP_SHOT fx-${name}-${on} ` + (await page.screenshot({ clip })).toString("base64"));
+        if (how === "click") await page.keyboard.press("Escape");
+        if (fx && how === "hover" && name !== "bubble-hover") {
+          const after = await shot.evaluate((e) => getComputedStyle(e, "::after").content);
+          if (after === "none") failures.push(`${name}: no Shine sheen`);
+        }
+      }
+      await page.close();
+    }
+    for (const [name] of states) {
+      const same = shadows[`${name}-off`] === shadows[`${name}-on`];
+      console.log(`${name}: off "${shadows[`${name}-off`].slice(0, 70)}" | on "${shadows[`${name}-on`].slice(0, 70)}"`);
+      if (same) failures.push(`${name}: Underglow changed nothing`);
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  assert.deepEqual(failures, []);
+});
