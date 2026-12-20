@@ -199,7 +199,7 @@ function Row({ m, onAnswer }: { m: ChatMessage; onAnswer?: ChatProps["onAnswer"]
     <Message>
       <MessageContent className="w-full gap-2">
         {(m.author || at) && (
-          <MessageHeader>
+          <MessageHeader className="gap-2">
             {m.author && <span className="font-medium text-foreground">{m.author}</span>}
             {at && <span>{at}</span>}
           </MessageHeader>

@@ -74,10 +74,10 @@ export function Settings({ title = "Settings", sections }: { title?: ReactNode; 
   )
 }
 
-/** One setting: its label and a line of help on the left, the control on the right (stacked on phones). */
+/** One setting: its label and a line of help on the left, the control on the right (below it when it doesn't fit). */
 export function SettingsRow({ label, description, htmlFor, children }: { label: ReactNode; description?: ReactNode; htmlFor?: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0">
       <div className="grid gap-1">
         <Label htmlFor={htmlFor}>{label}</Label>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}

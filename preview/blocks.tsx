@@ -140,7 +140,7 @@ function SidebarNavDemo() {
         <SidebarNav activeId={active} threads={threads} archivedThreads={[]} onSelect={setActive} className="min-h-0 flex-1" />
         <SidebarFooter onAction={() => {}} />
       </aside>
-      <div className="flex-1 p-6 text-sm text-muted-foreground">P9's sidebar-nav (its chat list), for comparison with @duwop/app-sidebar.</div>
+      <div className="min-w-0 flex-1 p-6 text-sm text-muted-foreground max-sm:hidden">P9's sidebar-nav (its chat list), for comparison with @duwop/app-sidebar.</div>
     </div>
   )
 }
@@ -154,12 +154,10 @@ function Blocks() {
   const P = page
   return (
     <TooltipProvider>
-      <nav aria-label="Blocks" data-blocks-nav className="fixed right-2 bottom-2 z-50 flex gap-1 rounded-xl border bg-popover/90 p-1 text-xs backdrop-blur">
-        {BLOCKS.map((b) => (
-          <a key={b} href={`?block=${b}`} aria-current={b === block ? "page" : undefined} className="rounded-lg px-2 py-1 text-muted-foreground hover:text-foreground aria-[current]:bg-accent aria-[current]:text-foreground">{b}</a>
-        ))}
-        <a href="./" className="rounded-lg px-2 py-1 text-muted-foreground hover:text-foreground">components</a>
-      </nav>
+      <select aria-label="Block" data-blocks-nav value={block} onChange={(e) => location.assign(e.target.value === "components" ? "./" : `?block=${e.target.value}`)}
+        className="fixed top-2 right-2 z-50 rounded-lg border bg-popover/90 px-2 py-1 text-xs text-muted-foreground backdrop-blur">
+        {[...BLOCKS, "components"].map((b) => <option key={b} value={b}>{b}</option>)}
+      </select>
       <P />
     </TooltipProvider>
   )
