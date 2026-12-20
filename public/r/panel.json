@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "panel",
+  "title": "Panel",
+  "description": "P9's Panel, an agent-app part (Solid Glass).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@duwop/button"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/ui/panel.tsx",
+      "content": "import * as React from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n/**\n * The thinnest pane: one of the panels a page is laid out in — a name,\n * whatever the panel wants to offer beside it, a way to close it, and its\n * content. A shade off the page rather than a card's brighter pane, so a\n * column of them does not outshine what is being read.\n *\n * A panel whose own controls already say what it is — a row of tabs — passes\n * them as `bar` and they take the name's place.\n */\nfunction Panel({\n  title,\n  bar,\n  actions,\n  onClose,\n  closeLabel = \"Close\",\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"section\">, \"title\"> & {\n  title: string\n  bar?: React.ReactNode\n  actions?: React.ReactNode\n  /** Without it the panel has no close button. */\n  onClose?: () => void\n  closeLabel?: string\n}) {\n  return (\n    <section\n      data-slot=\"panel\"\n      aria-label={title}\n      className={cn(\"glass-panel flex min-h-0 flex-col overflow-hidden rounded-md\", className)}\n      {...props}\n    >\n      <header data-slot=\"panel-header\" className={cn(\"flex h-8 shrink-0 items-center gap-0.5 pr-1\", bar ? \"pl-1\" : \"pl-2.5\")}>\n        {bar ?? <h2 className=\"mr-auto truncate text-[12.5px] font-medium text-foreground/90\">{title}</h2>}\n        {actions}\n        {onClose && (\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label={`${closeLabel} ${title}`}\n            onClick={onClose}\n            className=\"text-muted-foreground hover:text-foreground\"\n          >\n            <X className=\"size-3.5\" />\n          </Button>\n        )}\n      </header>\n      {children}\n    </section>\n  )\n}\n\n/** A row in a panel's list: lit while under the pointer, a pane of clear glass when chosen. */\nfunction PanelRow({\n  chosen,\n  className,\n  ...props\n}: React.ComponentProps<\"button\"> & { chosen?: boolean }) {\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"panel-row\"\n      aria-current={chosen || undefined}\n      className={cn(\n        \"flex h-7 w-full items-center gap-2 rounded-sm px-2 text-left text-[12.5px] text-foreground/85 transition-colors outline-none hover:bg-accent focus-visible:bg-accent [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground\",\n        chosen && \"glass-chosen text-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Panel, PanelRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

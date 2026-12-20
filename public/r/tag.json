@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "title": "Tag",
+  "description": "P9's Tag, an agent-app part (Solid Glass).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "_engine/registry/ui/tag.tsx",
+      "content": "import * as React from \"react\"\nimport { Loader2, X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Something attached to what is being written: a tool, a file, a folder. A\n * small pane of clear glass, sized to its label and never to a floor — a\n * minimum width leaves short names with dead space before the close button,\n * so the x sits at a different distance on every tag.\n *\n * While `progress` is between 0 and 1 the tag itself is the progress bar: it\n * fills from the left, so nothing new appears in the row. `armed` is the same\n * pane lit a step brighter, for the tag the next Backspace will remove.\n */\nfunction Tag({\n  icon,\n  progress,\n  error,\n  armed,\n  onRemove,\n  removeLabel = \"Remove\",\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> & {\n  icon?: React.ReactNode\n  /** 0–1 while something is on its way; left out once it has arrived. */\n  progress?: number\n  /** What went wrong, said on hover; the tag turns to the colour of failure. */\n  error?: string\n  armed?: boolean\n  onRemove?: () => void\n  removeLabel?: string\n}) {\n  const going = progress !== undefined && !error\n  const percent = Math.round((progress ?? 0) * 100)\n  return (\n    <span\n      data-slot=\"tag\"\n      title={error}\n      className={cn(\n        \"glass-chosen relative flex h-7 w-fit max-w-44 items-center gap-1.5 overflow-hidden rounded-sm pl-2 text-[12px] text-foreground/90 [&_svg]:size-3.5 [&_svg]:shrink-0\",\n        onRemove ? \"pr-1\" : \"pr-2\",\n        error && \"text-destructive\",\n        armed && \"glass-armed\",\n        className\n      )}\n      {...props}\n    >\n      {going && (\n        <span\n          aria-hidden=\"true\"\n          className=\"absolute inset-y-0 left-0 bg-primary/15 transition-[width] duration-150\"\n          style={{ width: `${percent}%` }}\n        />\n      )}\n      <span className={cn(\"relative flex\", error ? \"text-destructive\" : \"text-muted-foreground\")}>\n        {error ? <X /> : going ? <Loader2 className=\"animate-spin\" /> : icon}\n      </span>\n      <span className=\"relative truncate\">{children}</span>\n      {/* As wide as \"100%\" from the start, so the tag does not grow, and push its neighbours along, as the count gains a digit. */}\n      {going && <span className=\"relative min-w-[4ch] shrink-0 text-right text-[10px] text-muted-foreground tabular-nums\">{percent}%</span>}\n      {onRemove && (\n        <button\n          type=\"button\"\n          aria-label={removeLabel}\n          onClick={onRemove}\n          className=\"relative shrink-0 rounded p-0.5 text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground [&_svg]:size-3\"\n        >\n          <X />\n        </button>\n      )}\n    </span>\n  )\n}\n\nexport { Tag }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
