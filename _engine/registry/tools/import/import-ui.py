@@ -72,7 +72,8 @@ def normalise(src):
     src = re.sub(r'import \{ IconPlaceholder \} from "[^"]+"\n', "", src)
     if icons:
         names = ", ".join(sorted(set(icons)))
-        src = re.sub(r'(import [^\n]+\n)(?!import)', rf'\1import {{ {names} }} from "lucide-react"\n', src, count=1)
+        # after the first one-line import, never inside a multi-line `import {` block
+        src = re.sub(r'^(import [^\n]* from "[^"]+"\n)', rf'\1import {{ {names} }} from "lucide-react"\n', src, count=1, flags=re.M)
     return src
 
 
