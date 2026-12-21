@@ -8,7 +8,7 @@ export type GoalStep = {
   id: string
   label: string
   done: boolean
-  // A Capcom worker's line: what it needs from the user (an amber dot), and its PR.
+  // A worker's line (P9's front chat): what it needs from the user (an amber dot), and its PR.
   needs?: string
   link?: string
 }
