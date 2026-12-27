@@ -40,6 +40,10 @@
   --muted: oklch(0.173 0.009 264);
   --accent: oklch(0.218 0.012 271);
 }
+/* Under the mouse the red brightens instead of fading: faded to 80%, its black text drops to 3.4:1. */
+.dark[data-theme="redline"] :is([data-slot="button"], a[data-slot="badge"])[data-variant="default"]:hover {
+  background-color: oklch(0.645 0.175 24);
+}
 
 /* ---- Night Drive: Tokyo Night palette by enkia (github.com/enkia/tokyo-night-vscode-theme, MIT) ---- */
 .dark[data-theme="night-drive"] {

@@ -19,16 +19,10 @@ const modes = [...new Set([
   "duskwood light",
 ])].sort();
 
-// Under 4.5 because of the theme's own colours, not the components (measured 2026-12-26): three Gods gilt gradients at
-// their worst stop, and Redline and Hades, whose dark red is too close to their dark text once dimmed. A fix takes its line out.
-const known = [
-  "apollo light: button rest", "apollo light: button hover",
-  "hades dark: button rest", "hades dark: button hover", "hades dark: badge hover",
-  "olympus light: button rest", "olympus light: button hover",
-  "redline dark: button hover", "redline dark: badge hover",
-];
+// Themes that may stay under 4.5. Empty since 2026-12-27: keep it that way, and fix the theme's colours instead.
+const known = [];
 
-test("the default button and a badge link keep 4.5:1 text, at rest and under the mouse, in every theme but the known ones", async () => {
+test("the default button and a badge link keep 4.5:1 text, at rest and under the mouse, in every theme", async () => {
   const dist = path.resolve("scratch/app/dist-preview");
   const server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/DUWOP/, "");
